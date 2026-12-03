@@ -45,8 +45,9 @@ def row_table(name,items,links=False):
  currency=next(iter(currencies))
  manual=name in ("Linode","Vultr","Netcup")
  extra='<th>Official comparison ('+currency+'/mo)</th><th>Renewal ('+currency+'/mo)</th>' if manual else ''
- head='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Model</th><th>Monthly '+currency+'</th><th>CPU</th><th>RAM</th><th>SSD</th><th>Transfer</th>'+extra+'</tr></thead><tbody>'
+ head='<div class="table-scroll" role="region" aria-label="Published pricing table" tabindex="0"><table class="price-table"><thead><tr><th scope="col">Model</th><th scope="col" class="amount">Monthly '+currency+'</th><th scope="col">CPU</th><th scope="col">RAM</th><th scope="col">SSD</th><th scope="col">Transfer</th>'+extra+'<th scope="col">Official source</th></tr></thead><tbody>'
  body=''
+ minimum=min(Decimal(x["monthly_usd"]) for x in items)
  for x in items:
   m=esc(x["model"])
   if links:m=f'<a href="/{model_route(name,x)}">{m}</a>'
@@ -56,8 +57,18 @@ def row_table(name,items,links=False):
    renewal=x.get('renewal_monthly','-')
    vals.extend([('€'+esc(reference)+' EUR (not renewal)' if currency=='EUR' and reference!='-' else 'No introductory promotion'),
                 (('€' if currency=='EUR' else '$')+esc(renewal)+' '+currency+'/mo' if renewal!='-' else 'Not separately published')])
-  body+='<tr>'+''.join(f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{v}</td>' for v in vals)+'</tr>'
- return head+body+'</tbody></table></div>'
+  lowest=Decimal(x["monthly_usd"])==minimum
+  cells=[]
+  for i,v in enumerate(vals):
+   cls=' class="amount"' if i==1 else (' class="spec-number"' if 2<=i<=5 else '')
+   cells.append(f'<td{cls}>{v}</td>')
+  cells.append(f'<td><a class="source-action" href="{esc(x["source_url"])}" rel="noopener noreferrer" target="_blank">View pricing ↗</a></td>')
+  body+=('<tr class="lowest-rate">' if lowest else '<tr>')+''.join(cells)+'</tr>'
+ dates=sorted({str(x["checked_at"]) for x in items if x.get("checked_at")})
+ checked=(dates[0] if len(dates)==1 else dates[0]+' — '+dates[-1]) if dates else 'Not available'
+ return head+body+'</tbody></table></div>'+(
+  '<p class="price-trust">Official published prices · Verification recorded (UTC): '+esc(checked)+
+  ' · Highlight = lowest listed monthly rate, not a performance recommendation · Affiliate links marked where applicable.</p>')
 def evidence(x):
  return (f'<p><strong>Source:</strong> <a href="{esc(x["source_url"])}" rel="noopener noreferrer" target="_blank">{esc(x["source_url"])}</a></p>'
          f'<p><strong>Verified UTC:</strong> {esc(x["checked_at"])} ({"owner-copied official table; not live bot revalidation" if x.get("evidence_kind")=="owner_manual_firstparty" else "direct first-party source check"})</p>'

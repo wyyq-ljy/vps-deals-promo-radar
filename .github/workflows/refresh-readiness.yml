@@ -1,0 +1,39 @@
+name: Refresh affiliate readiness evidence
+on:
+  push:
+    branches: [feat/affiliate-readiness-a]
+    paths:
+      - '.github/workflows/refresh-readiness.yml'
+permissions:
+  contents: write
+concurrency:
+  group: affiliate-readiness-refresh
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify official provider pages
+        run: python scraper.py
+      - name: Build and test
+        run: |
+          python build.py
+          python -m unittest discover -s tests -v
+      - name: Record refresh coverage
+        if: always()
+        run: |
+          python -c 'import json; d=json.load(open("data/offers.json")); print(json.dumps(d.get("review",{}), indent=2)); print(d.get("warnings",[]))'
+      - name: Commit evidence to review branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/offers.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'chore: verify first-party prices for affiliate readiness'
+            git push origin HEAD:feat/affiliate-readiness-a
+          fi

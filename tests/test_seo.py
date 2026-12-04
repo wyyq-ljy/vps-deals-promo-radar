@@ -19,10 +19,15 @@ from seo_helpers import valid_lastmod, sitemap_xml
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 
+FIXTURE_DATA = ROOT / 'tests/fixtures/offers-20261030.json'
+
 class SEOAndAutomation(unittest.TestCase):
     def setUp(self):
+        snapshot_patch = patch.object(build, 'DATA_FILE', FIXTURE_DATA)
+        snapshot_patch.start()
+        self.addCleanup(snapshot_patch.stop)
         self.site, self.providers = load_config()
-        self.data = json.loads((ROOT / "data/offers.json").read_text("utf-8"))
+        self.data = json.loads(FIXTURE_DATA.read_text("utf-8"))
 
     def test_template_is_executed_not_dead_file(self):
         with tempfile.TemporaryDirectory() as directory:

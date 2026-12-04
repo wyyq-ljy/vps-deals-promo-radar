@@ -4,10 +4,17 @@ import unittest
 from unittest.mock import patch
 from official_pricing_expansion import (
     MANUAL_PROVIDERS, read_snapshots, live_rows, verified_snapshot_rows)
-from config import load_config
+from config import load_config, ROOT
+import build
 from pricing_pages import rows_of
 
+FIXTURE_DATA = ROOT / 'tests/fixtures/offers-20261030.json'
+
 class PricingExpansionTests(unittest.TestCase):
+    def setUp(self):
+        snapshot_patch = patch.object(build, 'DATA_FILE', FIXTURE_DATA)
+        snapshot_patch.start()
+        self.addCleanup(snapshot_patch.stop)
     def test_every_static_vendor_has_three_named_first_party_usd_plans(self):
         site, providers = load_config()
         official = {p["name"]:p["source_url"] for p in providers}

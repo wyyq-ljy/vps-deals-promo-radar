@@ -23,7 +23,8 @@ NOTES = {
  "Hetzner":"USD monthly cap for US Hillsboro HIL1 location, before VAT and optional IPv4, cross-checked with current first-party pricing JSON. Some configurations may be temporarily unavailable.",
  "Hostinger":"USD introductory rate for prepaid 24-month KVM plans. Renewal costs are higher.",
  "DreamHost":"First-three-month USD promotional prices for VPS Stack plans; regular renewal pricing differs.",
- "IONOS":"First-three-month USD VPS+ introductory rate requires a 12-month contract; remaining months cost more.",
+ "IONOS":"Check each listed billing term and renewal condition. Published monthly rates may change.",
+ "Ultahost":"Published introductory monthly equivalent for the stated prepaid term. The crossed-out reference rate is not the renewal rate.",
  "Kamatera":"Published recommended configurations; customize server and add-ons at checkout for a different total.",
  "Hostwinds":"Unmanaged Linux VPS standard USD monthly rates; confirm term, taxes and software extras.",
  "HostArmada":"Promotional USD per-month equivalent on the selected 12-month term; renewal pricing can change.",
@@ -45,7 +46,7 @@ def row_table(name,items,links=False):
  currency=next(iter(currencies))
  manual=name in ("Linode","Vultr","Netcup")
  extra='<th>Official comparison ('+currency+'/mo)</th><th>Renewal ('+currency+'/mo)</th>' if manual else ''
- head='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Model</th><th>Monthly '+currency+'</th><th>CPU</th><th>RAM</th><th>SSD</th><th>Transfer</th>'+extra+'</tr></thead><tbody>'
+ head='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Model</th><th>Monthly '+currency+'</th><th>CPU</th><th>RAM</th><th>SSD</th><th>Transfer</th>'+extra+'<th>Billing / renewal</th><th>Source checked</th></tr></thead><tbody>'
  body=''
  for x in items:
   m=esc(x["model"])
@@ -56,11 +57,12 @@ def row_table(name,items,links=False):
    renewal=x.get('renewal_monthly','-')
    vals.extend([('€'+esc(reference)+' EUR (not renewal)' if currency=='EUR' and reference!='-' else 'No introductory promotion'),
                 (('€' if currency=='EUR' else '$')+esc(renewal)+' '+currency+'/mo' if renewal!='-' else 'Not separately published')])
+  vals.extend([esc(x['price_note']),esc(x['checked_at'][:10])])
   body+='<tr>'+''.join(f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{v}</td>' for v in vals)+'</tr>'
  return head+body+'</tbody></table></div>'
 def evidence(x):
  return (f'<p><strong>Source:</strong> <a href="{esc(x["source_url"])}" rel="noopener noreferrer" target="_blank">{esc(x["source_url"])}</a></p>'
-         f'<p><strong>Verified UTC:</strong> {esc(x["checked_at"])} ({"owner-copied official table; not live bot revalidation" if x.get("evidence_kind")=="owner_manual_firstparty" else "direct first-party source check"})</p>'
+         f'<p><strong>Verified UTC:</strong> {esc(x["checked_at"][:10] if x.get("verification_precision")=="date" else x["checked_at"])} ({"owner-copied official table; not live bot revalidation" if x.get("evidence_kind")=="owner_manual_firstparty" else "direct official webpage review" if x.get("evidence_kind")=="official_page_manual_review" else "direct first-party source check"})</p>'
          f'<p><strong>Billing:</strong> {esc(x["price_note"])}</p>')
 def rows_of(provider):
  rows=provider.get("list_prices") or []

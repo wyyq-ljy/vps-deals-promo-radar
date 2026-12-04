@@ -79,12 +79,16 @@ def catalog(data, pricing_cards, offers):
             f'<td><strong class="row-price">{money(p["monthly_usd"], currency)}</strong><small>{e(currency)} / mo listed</small></td>'
             f'<td>{e(p["cpu"])}<small>{e(p["memory"])}</small></td>'
             f'<td>{e(p["storage"])}<small>{e(p.get("transfer") or "See source")}</small></td>'
-            f'<td><small>{e(note)}</small><small class="checked">{checked(p["checked_at"])} · {e(evidence)}</small></td>'
+            f'<td><small>{e(note)}</small><small class="checked">Source checked {checked(p["checked_at"])} · {e(evidence)}</small></td>'
             f'<td><a class="detail-link" href="{e(route)}">Details →</a></td></tr>')
     return dict(
-        plan_count=len(rows), provider_count=len(providers), deal_count=len(offers),
-        snapshot=checked(data.get('generated_at')),
+        plan_count=len(rows), provider_count=len({x[2] for x in providers} | {x['provider'] for x in offers}), deal_count=len(offers),
+        snapshot=checked(max([p['checked_at'] for _,_,_,_,p,_ in rows] + [x['verified_at'] for x in offers] + ['Unknown' if not (rows or offers) else ''])),
         featured=featured_deals(offers),
         plan_rows=''.join(rendered),
-        provider_tiles=''.join(x[3] for x in providers),
+        provider_tiles=''.join(x[3] for x in providers) + ''.join(
+            f'<a class="provider-tile" href="/providers/{slug(name)}/"><strong>{e(name)}</strong>'
+            f'<span>{sum(x["provider"] == name for x in offers)} verified discount records</span>'
+            '<span class="provider-cta">View verified offers →</span></a>'
+            for name in sorted({x['provider'] for x in offers} - {x[2] for x in providers})),
     )

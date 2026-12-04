@@ -4,6 +4,7 @@
 import json
 import re
 import unittest
+from unittest.mock import patch
 from collections import Counter
 from xml.etree import ElementTree as ET
 from config import ROOT
@@ -12,9 +13,14 @@ from pricing_pages import model_route,rows_of,build_pricing
 
 NS="{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
+FIXTURE_DATA = ROOT / 'tests/fixtures/offers-20261030.json'
+
 class PricingFamily(unittest.TestCase):
  def setUp(self):
-  self.data=json.loads((ROOT/"data/offers.json").read_text("utf8"))
+  snapshot_patch = patch.object(build, 'DATA_FILE', FIXTURE_DATA)
+  snapshot_patch.start()
+  self.addCleanup(snapshot_patch.stop)
+  self.data=json.loads(FIXTURE_DATA.read_text("utf8"))
   self.ready={p["name"]:rows_of(p) for p in self.data["providers"] if len(p.get("list_prices",[]))>=3}
  def test_vendor_rows_remain_complete_after_keyword_merging(self):
   self.assertEqual(Counter(r.get("family") for r in self.ready["DigitalOcean"]),

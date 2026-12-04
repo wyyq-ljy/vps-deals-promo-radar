@@ -16,14 +16,16 @@ from public_copy import public_status
 from pricing_pages import build_pricing
 from manual_firstparty import with_manual_prices
 from home_catalog import catalog
+from affiliate_policy import disclosure, LEGAL_PAGES
 
 OUT = ROOT/'site'
+DATA_FILE = ROOT/'data/offers.json'
 def e(value): return html.escape(str(value or ''), quote=True)
 def slug(s): return ''.join(c.lower() if c.isalnum() else '-' for c in s).strip('-')
 
 def build():
     site, configured = load_config()
-    data = json.loads((ROOT/'data/offers.json').read_text('utf-8'))
+    data = json.loads(DATA_FILE.read_text('utf-8'))
     # Fresh owner-transcribed official tables supplement the automated feed.
     # Blocked robots pages are NEVER fetched by this build.
     data = with_manual_prices(data, configured)
@@ -39,6 +41,9 @@ def build():
     labels = site.get('niche') or 'VPS hosting'
     providers = {p['name']:p for p in data.get('providers', [])}
     def page(title, desc, body, path=''):
+        if path not in LEGAL_PAGES:
+            # Place the disclosure before any pricing or outbound CTA.
+            body = disclosure(any(p.get('affiliate_url') for p in configured)) + body
         canonical = f'{base}/{path}' if host_ok else ''
         meta = f'<link rel="canonical" href="{e(canonical)}">' if host_ok else '<meta name="robots" content="noindex,follow">'
         social = ''
@@ -59,6 +64,9 @@ def build():
         file = OUT/path
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(text, encoding='utf-8')
+    for route, (title, description) in LEGAL_PAGES.items():
+        content = (ROOT/'templates/legal'/ (route.rstrip('/') + '.html')).read_text('utf-8')
+        save(route+'index.html', page(title+' | Made by Yong', description, content, route))
     create_png(OUT/'og-card.png', name)
     verified = valid_offers(data.get('offers', []), configured)
     affiliate_links = {p['name']:p['affiliate_url'] for p in configured if p.get('affiliate_url')}
@@ -174,7 +182,7 @@ def build():
     compare_schema = itemlist(base if host_ok else '', compare_items)
     if host_ok:
         compare_schema += breadcrumbs(base, [('Home',''), ('Compare','compare/')])
-    compare = render('compare.html', deal_section=deal_section,
+    compare = render('compare.html', deal_section=deal_section, provider_count=str(home['provider_count']),
                      provider_cards=cards_markup, structured_data=compare_schema)
     save('compare/index.html',page(f'Compare VPS Providers | {name}',
          'Side-by-side links to official hosting pricing and billing conditions.',
@@ -182,7 +190,8 @@ def build():
     save('style.css',"""*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#18243a;font:16px/1.65 ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}a{color:#215bc4;text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1080px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #e0e6ed}.logo{font-weight:800;color:#14223d;font-size:20px}.logo span{font-size:12px;color:#748094;font-weight:500}nav{display:flex;gap:24px}nav a{color:#46536a;font-size:14px}main{padding-top:76px;padding-bottom:70px}.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-weight:700;font-size:11px;color:#2873b8}h1{font-size:clamp(38px,6vw,66px);letter-spacing:-.045em;line-height:1.08;max-width:850px;margin:16px 0 24px}h1 em{font-style:normal;color:#397bd6}.lead{font-size:18px;max-width:760px;color:#5d6a7e}.section-title{margin-top:65px;font-size:25px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}.card{background:white;border:1px solid #e3e8ef;border-radius:18px;padding:28px;box-shadow:0 6px 28px #19396008}.card h2{font-size:24px;margin:9px 0}.card p{color:#677386}.actions{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;font-weight:650;font-size:14px}.secondary{color:#5d697a}footer{border-top:1px solid #dfe5ec;color:#6f7989;font-size:13px;padding-top:26px;padding-bottom:36px}@media(max-width:620px){.wrap{padding:18px}header .logo span{display:none}main{padding-top:52px}.grid{grid-template-columns:1fr}.card{padding:22px}}""")
     # Keep the price-first homepage assets static and independently cacheable.
     save('style.css', (OUT/'style.css').read_text('utf-8') + '\n' +
-         (ROOT/'templates/home.css').read_text('utf-8'))
+         (ROOT/'templates/home.css').read_text('utf-8') + '\n' +
+         (ROOT/'templates/legal.css').read_text('utf-8'))
     save('home.js', (ROOT/'templates/home.js').read_text('utf-8'))
     # Permanently retire the old 20 ordinary-price URLs; they were never deals.
     retired = json.loads((ROOT/'data/retired_deals.json').read_text(encoding='utf-8'))['retired_list_price_pages']

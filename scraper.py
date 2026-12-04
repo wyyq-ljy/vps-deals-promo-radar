@@ -173,7 +173,17 @@ def collect():
         result["dedicated_prices"] = []
         result["warnings"].append('Dedicated category: '+type(exc).__name__)
     result["generated_at"] = now
-    if any(previous.get(k) != result[k] for k in ('offers', 'providers', 'warnings', 'dedicated_prices')):
+    # Track attempted coverage separately from actual verified row timestamps.
+    result["review"] = {"attempted_at": now, "scope": "all configured providers",
+        "provider_results": [{"provider": p["name"], "status": p["status"],
+            "plans": len(p["list_prices"]), "discounts": p["verified_deal_count"]}
+            for p in result["providers"]],
+        "verified_plan_count": sum(len(p["list_prices"]) for p in result["providers"]),
+        "verified_discount_count": len(result["offers"])}
+    result["review"]["coverage"] = ("partial" if any(p["status"] in
+        ("robots_blocked", "fetch_failed", "manual_quote_expired", "parser_not_implemented", "no_verified_discount")
+        for p in result["providers"]) else "complete")
+    if any(previous.get(k) != result[k] for k in ('offers', 'providers', 'warnings', 'dedicated_prices', 'review')):
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         staging = OUTPUT.with_suffix(".json.tmp")
         staging.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

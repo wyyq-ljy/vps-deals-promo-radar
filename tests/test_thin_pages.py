@@ -4,6 +4,7 @@
 """Guard against indexable shell pages and misleading pricing."""
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
@@ -19,7 +20,13 @@ CODES = [
     "verified_discounts", "standard_prices_verified",
 ]
 
+FIXTURE_DATA = ROOT / 'tests/fixtures/offers-20261030.json'
+
 class ThinPageTests(unittest.TestCase):
+    def setUp(self):
+        snapshot_patch = patch.object(build, 'DATA_FILE', FIXTURE_DATA)
+        snapshot_patch.start()
+        self.addCleanup(snapshot_patch.stop)
     def test_public_status_is_exhaustive_and_has_unknown_fallback(self):
         self.assertTrue(all(k in STATUS_COPY for k in CODES))
         for code in CODES + ["future_unknown_status", "", None]:
@@ -67,7 +74,7 @@ class ThinPageTests(unittest.TestCase):
 
     def test_index_includes_only_supported_factual_provider_pages(self):
         build.build()
-        data=json.loads((ROOT/"data/offers.json").read_text("utf-8"))
+        data=json.loads(FIXTURE_DATA.read_text("utf-8"))
         soup=ET.fromstring((build.OUT/"sitemap.xml").read_bytes())
         urls=[x.text for x in soup.iter(NS+"loc")]
         providers=[x for x in urls if "/providers/" in x]
@@ -91,7 +98,7 @@ class ThinPageTests(unittest.TestCase):
 
     def test_every_indexed_provider_is_real_evidence_not_a_shell(self):
         build.build()
-        data=json.loads((ROOT/"data/offers.json").read_text("utf-8"))
+        data=json.loads(FIXTURE_DATA.read_text("utf-8"))
         for p in data["providers"]:
             slug=build.slug(p["name"])
             file=build.OUT/"providers"/slug/"index.html"

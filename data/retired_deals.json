@@ -82,9 +82,14 @@
     }
   ],
   "withdrawn_deal_ids": [
+    "dreamhost-stack-16",
+    "dreamhost-stack-32",
     "dreamhost-stack-4",
     "dreamhost-stack-8",
-    "dreamhost-stack-16",
-    "dreamhost-stack-32"
+    "ionos-vps-l-plus",
+    "ionos-vps-m-plus",
+    "ionos-vps-s-plus",
+    "ionos-vps-xl-plus",
+    "ionos-vps-xxl-plus"
   ]
 }

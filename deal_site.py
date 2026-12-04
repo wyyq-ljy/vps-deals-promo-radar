@@ -71,6 +71,7 @@ def short_card(item):
         f' &nbsp; <strong>&#36;{e(item["promo_monthly_usd"])}/mo</strong>'
         f' &nbsp; <strong>Save {e(item["discount_percent"])}%</strong></p>'
         f'<p>{e(item["contract_note"])}</p>'
+        f'<p>Renewal: {("$"+e(item["renewal_monthly_usd"])+"/mo") if item.get("renewal_monthly_usd") else "Check renewal at checkout"} · Source checked {e(item["verified_at"][:10])}</p>'
         f'<p>{e(item["memory"])} · {e(item["disk"])}</p>'
         f'<div class="actions"><a href="/{route_for(item)}">See verified saving and conditions</a></div></article>'
     )

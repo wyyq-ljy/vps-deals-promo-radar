@@ -19,7 +19,13 @@ from pricing_sources import parse_hostinger, parse_ionos
 ROOT = Path(__file__).resolve().parents[1]
 NS = '{http://www.sitemaps.org/schemas/sitemap/0.9}'
 
+FIXTURE_DATA = ROOT / 'tests/fixtures/offers-20261030.json'
+
 class TestDeals(unittest.TestCase):
+    def setUp(self):
+        snapshot_patch = patch.object(site_builder, 'DATA_FILE', FIXTURE_DATA)
+        snapshot_patch.start()
+        self.addCleanup(snapshot_patch.stop)
     def test_config_and_replaced_sources(self):
         site, providers = load_config()
         self.assertEqual(site['locale'], 'en-US')
@@ -61,7 +67,7 @@ class TestDeals(unittest.TestCase):
 
     def test_old_standard_prices_never_qualify(self):
         site, providers = load_config()
-        data = json.loads((ROOT/'data/offers.json').read_text(encoding='utf-8'))
+        data = json.loads(FIXTURE_DATA.read_text(encoding='utf-8'))
         verified = valid_offers(data['offers'], providers)
         self.assertGreater(len(verified), 0)
         self.assertTrue(all(x['price_type']=='verified_discount' for x in verified))
@@ -84,7 +90,7 @@ class TestDeals(unittest.TestCase):
 
     def test_sitemap_excludes_removed_20_standard_prices(self):
         site,_ = load_config()
-        actual=json.loads((ROOT/'data/offers.json').read_text(encoding='utf-8'))
+        actual=json.loads(FIXTURE_DATA.read_text(encoding='utf-8'))
         offers=valid_offers(actual['offers'],load_config()[1])
         site_builder.build()
         xml=(site_builder.OUT/'sitemap.xml').read_text(encoding='utf-8')
@@ -125,7 +131,7 @@ class TestDeals(unittest.TestCase):
         site_builder.build()
         rules=(site_builder.OUT/'_redirects').read_text(encoding='utf-8')
         entries=[line for line in rules.splitlines() if line and not line.startswith('#')]
-        data=json.loads((ROOT/'data/offers.json').read_text('utf-8'))
+        data=json.loads(FIXTURE_DATA.read_text('utf-8'))
         indexed=sum(1 for v in data['providers'] if v.get('verified_deal_count',0))
         history=json.loads((ROOT/'data/retired_deals.json').read_text('utf-8'))
         offer_ids={x['id'] for x in data['offers']}

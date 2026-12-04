@@ -43,7 +43,7 @@ def build():
     def page(title, desc, body, path=''):
         if path not in LEGAL_PAGES:
             # Place the disclosure before any pricing or outbound CTA.
-            body = disclosure() + body
+            body = disclosure(any(p.get('affiliate_url') for p in configured)) + body
         canonical = f'{base}/{path}' if host_ok else ''
         meta = f'<link rel="canonical" href="{e(canonical)}">' if host_ok else '<meta name="robots" content="noindex,follow">'
         social = ''

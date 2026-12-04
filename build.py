@@ -162,13 +162,11 @@ def build():
         save(route+"index.html", page(page_title,description,body,route))
     cards_markup=''.join(cards)
     item_schema = itemlist(base if host_ok else '', item_list)
-    intro=f'<div class="eyebrow">Independent • verified VPS savings • direct official sources</div><h1>Find actual VPS discounts.<br><em>Check the real price difference.</em></h1><p class="lead">We only publish an offer when a provider displays both its regular and lower promotional price for the same VPS plan. Review the first-term commitment, renewal costs, and linked evidence before ordering.</p>'
-    grid=f'<section class="grid">{cards_markup}</section>'
     empty = '<p class="lead">No verified discounts currently. We will publish deals only when official regular and promotional prices differ.</p>'
     deal_section = deal_markup if verified else empty
     home = catalog(data, pricing_cards, verified)
     home_body = render('index.html', **home, deal_section=deal_section,
-                       provider_grid=grid, structured_data=item_schema)
+                       provider_grid='', structured_data=item_schema)
     save('index.html',page(f'{name} — Compare VPS Prices, Plans & Verified Discounts',
                            'Compare published VPS prices, CPU, RAM and storage. See verified discounts, billing conditions and official sources.',
                            home_body))

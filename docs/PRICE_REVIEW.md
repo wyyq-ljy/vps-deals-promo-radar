@@ -10,4 +10,6 @@ Owner: Made by Yong. Review all published plans at least monthly and check featu
 6. Run build and validation; verify live provider pages, disclosure, footer links and dates. For unavailable manual-source pages, request human verification rather than extending the evidence timestamp.
 7. Do not modify Muse's affiliate account inventory; approved links are handled separately in Phase B.
 
-Current review status: initial audit found the previous snapshot dated 2026-10-30. No new successful full review is claimed in this checklist.
+## Review log
+
+2026-12-04: partial full-scope scan, followed by direct review of IONOS, DreamHost and Ultahost. 105 published plan rows and 20 verified promotional records across 12 providers. Some promotional records overlap pricing rows. Vultr, Linode and Netcup manual records expired; no fresh approved evidence. Hetzner and Kamatera did not pass the scan. Old unsupported discounts and quotes withdrawn; no invented dates. See `data/offers.json` for provider-level coverage and timestamps. The remaining manual records require fresh evidence before republishing. Next regular review: 2027-01-01.

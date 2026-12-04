@@ -1,0 +1,20 @@
+name: Verify site changes
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Build from recorded evidence
+        run: python build.py
+      - name: Run all regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Check frontend syntax
+        run: node --check templates/home.js

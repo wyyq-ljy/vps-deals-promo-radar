@@ -19,12 +19,13 @@ from home_catalog import catalog
 from affiliate_policy import disclosure, LEGAL_PAGES
 
 OUT = ROOT/'site'
+DATA_FILE = ROOT/'data/offers.json'
 def e(value): return html.escape(str(value or ''), quote=True)
 def slug(s): return ''.join(c.lower() if c.isalnum() else '-' for c in s).strip('-')
 
 def build():
     site, configured = load_config()
-    data = json.loads((ROOT/'data/offers.json').read_text('utf-8'))
+    data = json.loads(DATA_FILE.read_text('utf-8'))
     # Fresh owner-transcribed official tables supplement the automated feed.
     # Blocked robots pages are NEVER fetched by this build.
     data = with_manual_prices(data, configured)

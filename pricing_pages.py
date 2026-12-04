@@ -45,7 +45,7 @@ def row_table(name,items,links=False):
  currency=next(iter(currencies))
  manual=name in ("Linode","Vultr","Netcup")
  extra='<th>Official comparison ('+currency+'/mo)</th><th>Renewal ('+currency+'/mo)</th>' if manual else ''
- head='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Model</th><th>Monthly '+currency+'</th><th>CPU</th><th>RAM</th><th>SSD</th><th>Transfer</th>'+extra+'</tr></thead><tbody>'
+ head='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left"><thead><tr><th>Model</th><th>Monthly '+currency+'</th><th>CPU</th><th>RAM</th><th>SSD</th><th>Transfer</th>'+extra+'<th>Billing / renewal</th><th>Source checked</th></tr></thead><tbody>'
  body=''
  for x in items:
   m=esc(x["model"])
@@ -56,6 +56,7 @@ def row_table(name,items,links=False):
    renewal=x.get('renewal_monthly','-')
    vals.extend([('€'+esc(reference)+' EUR (not renewal)' if currency=='EUR' and reference!='-' else 'No introductory promotion'),
                 (('€' if currency=='EUR' else '$')+esc(renewal)+' '+currency+'/mo' if renewal!='-' else 'Not separately published')])
+  vals.extend([esc(x['price_note']),esc(x['checked_at'][:10])])
   body+='<tr>'+''.join(f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{v}</td>' for v in vals)+'</tr>'
  return head+body+'</tbody></table></div>'
 def evidence(x):

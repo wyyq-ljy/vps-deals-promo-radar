@@ -1,115 +1,15 @@
 {
   "offers": [
     {
-      "id": "dreamhost-stack-16",
-      "provider": "DreamHost",
-      "plan": "Stack 16",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "34.99",
-      "promo_monthly_usd": "22.99",
-      "savings_monthly_usd": "12.00",
-      "discount_percent": 34,
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "34.99",
-      "contract_note": "Promotional rate for first 3 months; official page lists the subsequent auto-renewal rate",
-      "vcpus": "4 vCPU AMD EPYC",
-      "memory": "16 GB RAM",
-      "disk": "250 GB NVMe SSD",
-      "transfer": "Unmetered Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://www.dreamhost.com/hosting/vps/",
-      "offer_url": "https://www.dreamhost.com/hosting/vps/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Official page shows the first-three-month promotional price and the higher auto-renewal rate, with a published SAVE percentage. Confirm actual checkout term, upfront payment and subsequent charges.",
-      "last_changed_at": "2026-10-30T13:49:35+00:00"
-    },
-    {
-      "id": "dreamhost-stack-32",
-      "provider": "DreamHost",
-      "plan": "Stack 32",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "59.99",
-      "promo_monthly_usd": "45.99",
-      "savings_monthly_usd": "14.00",
-      "discount_percent": 23,
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "59.99",
-      "contract_note": "Promotional rate for first 3 months; official page lists the subsequent auto-renewal rate",
-      "vcpus": "8 vCPU AMD EPYC",
-      "memory": "32 GB RAM",
-      "disk": "450 GB NVMe SSD",
-      "transfer": "Unmetered Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://www.dreamhost.com/hosting/vps/",
-      "offer_url": "https://www.dreamhost.com/hosting/vps/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Official page shows the first-three-month promotional price and the higher auto-renewal rate, with a published SAVE percentage. Confirm actual checkout term, upfront payment and subsequent charges.",
-      "last_changed_at": "2026-10-30T13:49:35+00:00"
-    },
-    {
-      "id": "dreamhost-stack-4",
-      "provider": "DreamHost",
-      "plan": "Stack 4",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "15.99",
-      "promo_monthly_usd": "8.99",
-      "savings_monthly_usd": "7.00",
-      "discount_percent": 44,
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "15.99",
-      "contract_note": "Promotional rate for first 3 months; official page lists the subsequent auto-renewal rate",
-      "vcpus": "2 vCPU AMD EPYC",
-      "memory": "4 GB RAM",
-      "disk": "75 GB NVMe SSD",
-      "transfer": "Unmetered Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://www.dreamhost.com/hosting/vps/",
-      "offer_url": "https://www.dreamhost.com/hosting/vps/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Official page shows the first-three-month promotional price and the higher auto-renewal rate, with a published SAVE percentage. Confirm actual checkout term, upfront payment and subsequent charges.",
-      "last_changed_at": "2026-10-30T13:49:35+00:00"
-    },
-    {
-      "id": "dreamhost-stack-8",
-      "provider": "DreamHost",
-      "plan": "Stack 8",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "21.99",
-      "promo_monthly_usd": "13.99",
-      "savings_monthly_usd": "8.00",
-      "discount_percent": 36,
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "21.99",
-      "contract_note": "Promotional rate for first 3 months; official page lists the subsequent auto-renewal rate",
-      "vcpus": "2 vCPU AMD EPYC",
-      "memory": "8 GB RAM",
-      "disk": "150 GB NVMe SSD",
-      "transfer": "Unmetered Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://www.dreamhost.com/hosting/vps/",
-      "offer_url": "https://www.dreamhost.com/hosting/vps/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Official page shows the first-three-month promotional price and the higher auto-renewal rate, with a published SAVE percentage. Confirm actual checkout term, upfront payment and subsequent charges.",
-      "last_changed_at": "2026-10-30T13:49:35+00:00"
-    },
-    {
       "id": "hostarmada-flux",
       "provider": "HostArmada",
       "plan": "Flux",
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "11.52",
-      "promo_monthly_usd": "5.18",
-      "savings_monthly_usd": "6.34",
-      "discount_percent": 55,
+      "promo_monthly_usd": "4.61",
+      "savings_monthly_usd": "6.91",
+      "discount_percent": 60,
       "promo_months": 12,
       "upfront_usd": "",
       "renewal_monthly_usd": "",
@@ -121,9 +21,9 @@
       "region": "Select at checkout",
       "source_url": "https://hostarmada.com/vps-hosting/",
       "offer_url": "https://hostarmada.com/vps-hosting/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "The same official page confirms matching plan name, annually billed prices, regular vs discounted rate, and 12-month duration in both displayed plan and embedded first-party pricing data. The annual total is charged at checkout; confirm tax and any restrictions before purchase.",
-      "last_changed_at": "2026-10-30T12:25:30+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "hostarmada-fusion",
@@ -132,9 +32,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "21.48",
-      "promo_monthly_usd": "9.67",
-      "savings_monthly_usd": "11.81",
-      "discount_percent": 55,
+      "promo_monthly_usd": "8.59",
+      "savings_monthly_usd": "12.89",
+      "discount_percent": 60,
       "promo_months": 12,
       "upfront_usd": "",
       "renewal_monthly_usd": "",
@@ -146,9 +46,9 @@
       "region": "Select at checkout",
       "source_url": "https://hostarmada.com/vps-hosting/",
       "offer_url": "https://hostarmada.com/vps-hosting/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "The same official page confirms matching plan name, annually billed prices, regular vs discounted rate, and 12-month duration in both displayed plan and embedded first-party pricing data. The annual total is charged at checkout; confirm tax and any restrictions before purchase.",
-      "last_changed_at": "2026-10-30T12:25:30+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "hostarmada-ignition",
@@ -157,9 +57,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "42.23",
-      "promo_monthly_usd": "19.00",
-      "savings_monthly_usd": "23.23",
-      "discount_percent": 55,
+      "promo_monthly_usd": "16.89",
+      "savings_monthly_usd": "25.34",
+      "discount_percent": 60,
       "promo_months": 12,
       "upfront_usd": "",
       "renewal_monthly_usd": "",
@@ -171,9 +71,9 @@
       "region": "Select at checkout",
       "source_url": "https://hostarmada.com/vps-hosting/",
       "offer_url": "https://hostarmada.com/vps-hosting/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "The same official page confirms matching plan name, annually billed prices, regular vs discounted rate, and 12-month duration in both displayed plan and embedded first-party pricing data. The annual total is charged at checkout; confirm tax and any restrictions before purchase.",
-      "last_changed_at": "2026-10-30T12:25:30+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "hostarmada-spark",
@@ -182,9 +82,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "8.20",
-      "promo_monthly_usd": "3.69",
-      "savings_monthly_usd": "4.51",
-      "discount_percent": 55,
+      "promo_monthly_usd": "3.28",
+      "savings_monthly_usd": "4.92",
+      "discount_percent": 60,
       "promo_months": 12,
       "upfront_usd": "",
       "renewal_monthly_usd": "",
@@ -196,9 +96,9 @@
       "region": "Select at checkout",
       "source_url": "https://hostarmada.com/vps-hosting/",
       "offer_url": "https://hostarmada.com/vps-hosting/",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "The same official page confirms matching plan name, annually billed prices, regular vs discounted rate, and 12-month duration in both displayed plan and embedded first-party pricing data. The annual total is charged at checkout; confirm tax and any restrictions before purchase.",
-      "last_changed_at": "2026-10-30T12:25:30+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "hostinger-kvm-1",
@@ -221,7 +121,7 @@
       "region": "Select at checkout",
       "source_url": "https://www.hostinger.com/vps-hosting",
       "offer_url": "https://www.hostinger.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Discounted price is an effective monthly rate billed in full upfront. Renewal rate is higher; taxes and region availability may vary.",
       "last_changed_at": "2026-10-30T09:06:57+00:00"
     },
@@ -246,7 +146,7 @@
       "region": "Select at checkout",
       "source_url": "https://www.hostinger.com/vps-hosting",
       "offer_url": "https://www.hostinger.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Discounted price is an effective monthly rate billed in full upfront. Renewal rate is higher; taxes and region availability may vary.",
       "last_changed_at": "2026-10-30T09:06:57+00:00"
     },
@@ -271,7 +171,7 @@
       "region": "Select at checkout",
       "source_url": "https://www.hostinger.com/vps-hosting",
       "offer_url": "https://www.hostinger.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Discounted price is an effective monthly rate billed in full upfront. Renewal rate is higher; taxes and region availability may vary.",
       "last_changed_at": "2026-10-30T09:06:57+00:00"
     },
@@ -296,133 +196,8 @@
       "region": "Select at checkout",
       "source_url": "https://www.hostinger.com/vps-hosting",
       "offer_url": "https://www.hostinger.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Discounted price is an effective monthly rate billed in full upfront. Renewal rate is higher; taxes and region availability may vary.",
-      "last_changed_at": "2026-10-30T09:06:57+00:00"
-    },
-    {
-      "id": "ionos-vps-l-plus",
-      "provider": "IONOS",
-      "plan": "VPS L+",
-      "price_type": "verified_discount",
-      "regular_monthly_usd": "25.00",
-      "promo_monthly_usd": "8.00",
-      "savings_monthly_usd": "17.00",
-      "discount_percent": 68,
-      "currency": "USD",
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "",
-      "contract_note": "Introductory rate for first 3 months with a 1-year term",
-      "vcpus": "4 vCores",
-      "memory": "8 GB RAM",
-      "disk": "240 GB NVMe",
-      "transfer": "Unlimited traffic (subject to provider terms)",
-      "region": "Select at checkout",
-      "source_url": "https://www.ionos.com/servers/vps.html",
-      "offer_url": "https://www.ionos.com/servers/vps.html",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Advertised 3-month introductory rate with 1-year commitment. Subsequent monthly charge, any fees and taxes must be confirmed at checkout. Do not treat the introductory rate as the full-year rate.",
-      "last_changed_at": "2026-10-30T09:06:57+00:00"
-    },
-    {
-      "id": "ionos-vps-m-plus",
-      "provider": "IONOS",
-      "plan": "VPS M+",
-      "price_type": "verified_discount",
-      "regular_monthly_usd": "14.00",
-      "promo_monthly_usd": "5.00",
-      "savings_monthly_usd": "9.00",
-      "discount_percent": 64,
-      "currency": "USD",
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "",
-      "contract_note": "Introductory rate for first 3 months with a 1-year term",
-      "vcpus": "2 vCores",
-      "memory": "4 GB RAM",
-      "disk": "120 GB NVMe",
-      "transfer": "Unlimited traffic (subject to provider terms)",
-      "region": "Select at checkout",
-      "source_url": "https://www.ionos.com/servers/vps.html",
-      "offer_url": "https://www.ionos.com/servers/vps.html",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Advertised 3-month introductory rate with 1-year commitment. Subsequent monthly charge, any fees and taxes must be confirmed at checkout. Do not treat the introductory rate as the full-year rate.",
-      "last_changed_at": "2026-10-30T09:06:57+00:00"
-    },
-    {
-      "id": "ionos-vps-s-plus",
-      "provider": "IONOS",
-      "plan": "VPS S+",
-      "price_type": "verified_discount",
-      "regular_monthly_usd": "6.00",
-      "promo_monthly_usd": "2.00",
-      "savings_monthly_usd": "4.00",
-      "discount_percent": 67,
-      "currency": "USD",
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "",
-      "contract_note": "Introductory rate for first 3 months with a 1-year term",
-      "vcpus": "1 vCore",
-      "memory": "2 GB RAM",
-      "disk": "60 GB NVMe",
-      "transfer": "Unlimited traffic (subject to provider terms)",
-      "region": "Select at checkout",
-      "source_url": "https://www.ionos.com/servers/vps.html",
-      "offer_url": "https://www.ionos.com/servers/vps.html",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Advertised 3-month introductory rate with 1-year commitment. Subsequent monthly charge, any fees and taxes must be confirmed at checkout. Do not treat the introductory rate as the full-year rate.",
-      "last_changed_at": "2026-10-30T09:06:57+00:00"
-    },
-    {
-      "id": "ionos-vps-xl-plus",
-      "provider": "IONOS",
-      "plan": "VPS XL+",
-      "price_type": "verified_discount",
-      "regular_monthly_usd": "47.00",
-      "promo_monthly_usd": "14.00",
-      "savings_monthly_usd": "33.00",
-      "discount_percent": 70,
-      "currency": "USD",
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "",
-      "contract_note": "Introductory rate for first 3 months with a 1-year term",
-      "vcpus": "8 vCores",
-      "memory": "16 GB RAM",
-      "disk": "480 GB NVMe",
-      "transfer": "Unlimited traffic (subject to provider terms)",
-      "region": "Select at checkout",
-      "source_url": "https://www.ionos.com/servers/vps.html",
-      "offer_url": "https://www.ionos.com/servers/vps.html",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Advertised 3-month introductory rate with 1-year commitment. Subsequent monthly charge, any fees and taxes must be confirmed at checkout. Do not treat the introductory rate as the full-year rate.",
-      "last_changed_at": "2026-10-30T09:06:57+00:00"
-    },
-    {
-      "id": "ionos-vps-xxl-plus",
-      "provider": "IONOS",
-      "plan": "VPS XXL+",
-      "price_type": "verified_discount",
-      "regular_monthly_usd": "68.00",
-      "promo_monthly_usd": "20.00",
-      "savings_monthly_usd": "48.00",
-      "discount_percent": 71,
-      "currency": "USD",
-      "promo_months": 3,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "",
-      "contract_note": "Introductory rate for first 3 months with a 1-year term",
-      "vcpus": "12 vCores",
-      "memory": "24 GB RAM",
-      "disk": "720 GB NVMe",
-      "transfer": "Unlimited traffic (subject to provider terms)",
-      "region": "Select at checkout",
-      "source_url": "https://www.ionos.com/servers/vps.html",
-      "offer_url": "https://www.ionos.com/servers/vps.html",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Advertised 3-month introductory rate with 1-year commitment. Subsequent monthly charge, any fees and taxes must be confirmed at checkout. Do not treat the introductory rate as the full-year rate.",
       "last_changed_at": "2026-10-30T09:06:57+00:00"
     },
     {
@@ -432,9 +207,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "76.99",
-      "promo_monthly_usd": "31.99",
-      "savings_monthly_usd": "45.00",
-      "discount_percent": 58,
+      "promo_monthly_usd": "27.99",
+      "savings_monthly_usd": "49.00",
+      "discount_percent": 64,
       "promo_months": 24,
       "upfront_usd": "",
       "renewal_monthly_usd": "76.99",
@@ -446,9 +221,9 @@
       "region": "Select at checkout",
       "source_url": "https://www.inmotionhosting.com/vps-hosting",
       "offer_url": "https://www.inmotionhosting.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Selected the first displayed 24-month self-managed VPS offer within the named model card, matching its SAVE percentage and renewal reference. Other options shown on the same card may have different prices.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "inmotion-hosting-vps-16-vcpu",
@@ -457,9 +232,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "111.99",
-      "promo_monthly_usd": "39.99",
-      "savings_monthly_usd": "72.00",
-      "discount_percent": 64,
+      "promo_monthly_usd": "34.99",
+      "savings_monthly_usd": "77.00",
+      "discount_percent": 69,
       "promo_months": 24,
       "upfront_usd": "",
       "renewal_monthly_usd": "111.99",
@@ -471,9 +246,9 @@
       "region": "Select at checkout",
       "source_url": "https://www.inmotionhosting.com/vps-hosting",
       "offer_url": "https://www.inmotionhosting.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Selected the first displayed 24-month self-managed VPS offer within the named model card, matching its SAVE percentage and renewal reference. Other options shown on the same card may have different prices.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "inmotion-hosting-vps-4-vcpu",
@@ -482,9 +257,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "16.99",
-      "promo_monthly_usd": "9.99",
-      "savings_monthly_usd": "7.00",
-      "discount_percent": 41,
+      "promo_monthly_usd": "8.99",
+      "savings_monthly_usd": "8.00",
+      "discount_percent": 47,
       "promo_months": 24,
       "upfront_usd": "",
       "renewal_monthly_usd": "16.99",
@@ -496,9 +271,9 @@
       "region": "Select at checkout",
       "source_url": "https://www.inmotionhosting.com/vps-hosting",
       "offer_url": "https://www.inmotionhosting.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Selected the first displayed 24-month self-managed VPS offer within the named model card, matching its SAVE percentage and renewal reference. Other options shown on the same card may have different prices.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     },
     {
       "id": "inmotion-hosting-vps-8-vcpu",
@@ -507,9 +282,9 @@
       "price_type": "verified_discount",
       "currency": "USD",
       "regular_monthly_usd": "46.99",
-      "promo_monthly_usd": "19.99",
-      "savings_monthly_usd": "27.00",
-      "discount_percent": 57,
+      "promo_monthly_usd": "13.99",
+      "savings_monthly_usd": "33.00",
+      "discount_percent": 70,
       "promo_months": 24,
       "upfront_usd": "",
       "renewal_monthly_usd": "46.99",
@@ -521,109 +296,9 @@
       "region": "Select at checkout",
       "source_url": "https://www.inmotionhosting.com/vps-hosting",
       "offer_url": "https://www.inmotionhosting.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
+      "verified_at": "2026-12-04T05:23:05+00:00",
       "pricing_note": "Selected the first displayed 24-month self-managed VPS offer within the named model card, matching its SAVE percentage and renewal reference. Other options shown on the same card may have different prices.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
-    },
-    {
-      "id": "ultahost-vps-basic",
-      "provider": "Ultahost",
-      "plan": "VPS Basic",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "9.19",
-      "promo_monthly_usd": "5.52",
-      "savings_monthly_usd": "3.67",
-      "discount_percent": 40,
-      "promo_months": 24,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "5.52",
-      "contract_note": "Published crossed-out reference price vs 24-month billed promotional price",
-      "vcpus": "1 CPU Core",
-      "memory": "1 GB RAM DDR5",
-      "disk": "30 GB NVMe SSD",
-      "transfer": "See official plan terms",
-      "region": "Select at checkout",
-      "source_url": "https://ultahost.com/vps-hosting",
-      "offer_url": "https://ultahost.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Original and discounted amounts are shown together in the named official plan card, with a 24-month billing term. The page's displayed percentage may be rounded; savings here use displayed monetary amounts. The posted renewal amount may equal the displayed promotional amount.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
-    },
-    {
-      "id": "ultahost-vps-business",
-      "provider": "Ultahost",
-      "plan": "VPS Business",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "16.10",
-      "promo_monthly_usd": "9.78",
-      "savings_monthly_usd": "6.32",
-      "discount_percent": 39,
-      "promo_months": 24,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "9.78",
-      "contract_note": "Published crossed-out reference price vs 24-month billed promotional price",
-      "vcpus": "2 CPU Cores",
-      "memory": "2 GB RAM DDR5",
-      "disk": "50 GB NVMe SSD",
-      "transfer": "Unlimited Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://ultahost.com/vps-hosting",
-      "offer_url": "https://ultahost.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Original and discounted amounts are shown together in the named official plan card, with a 24-month billing term. The page's displayed percentage may be rounded; savings here use displayed monetary amounts. The posted renewal amount may equal the displayed promotional amount.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
-    },
-    {
-      "id": "ultahost-vps-enterprise",
-      "provider": "Ultahost",
-      "plan": "VPS Enterprise",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "34.49",
-      "promo_monthly_usd": "20.69",
-      "savings_monthly_usd": "13.80",
-      "discount_percent": 40,
-      "promo_months": 24,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "20.69",
-      "contract_note": "Published crossed-out reference price vs 24-month billed promotional price",
-      "vcpus": "4 CPU Cores",
-      "memory": "6 GB RAM DDR5",
-      "disk": "100 GB NVMe SSD",
-      "transfer": "Unlimited Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://ultahost.com/vps-hosting",
-      "offer_url": "https://ultahost.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Original and discounted amounts are shown together in the named official plan card, with a 24-month billing term. The page's displayed percentage may be rounded; savings here use displayed monetary amounts. The posted renewal amount may equal the displayed promotional amount.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
-    },
-    {
-      "id": "ultahost-vps-professional",
-      "provider": "Ultahost",
-      "plan": "VPS Professional",
-      "price_type": "verified_discount",
-      "currency": "USD",
-      "regular_monthly_usd": "26.22",
-      "promo_monthly_usd": "15.87",
-      "savings_monthly_usd": "10.35",
-      "discount_percent": 39,
-      "promo_months": 24,
-      "upfront_usd": "",
-      "renewal_monthly_usd": "15.87",
-      "contract_note": "Published crossed-out reference price vs 24-month billed promotional price",
-      "vcpus": "3 CPU Cores",
-      "memory": "4 GB RAM DDR5",
-      "disk": "75 GB NVMe SSD",
-      "transfer": "Unlimited Bandwidth",
-      "region": "Select at checkout",
-      "source_url": "https://ultahost.com/vps-hosting",
-      "offer_url": "https://ultahost.com/vps-hosting",
-      "verified_at": "2026-10-30T14:48:22+00:00",
-      "pricing_note": "Original and discounted amounts are shown together in the named official plan card, with a 24-month billing term. The page's displayed percentage may be rounded; savings here use displayed monetary amounts. The posted renewal amount may equal the displayed promotional amount.",
-      "last_changed_at": "2026-10-30T12:22:09+00:00"
+      "last_changed_at": "2026-12-04T05:23:05+00:00"
     }
   ],
   "providers": [
@@ -646,7 +321,7 @@
           "transfer": "500 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -660,7 +335,7 @@
           "transfer": "1,000 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -674,7 +349,7 @@
           "transfer": "2,000 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -688,7 +363,7 @@
           "transfer": "3,000 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -702,7 +377,7 @@
           "transfer": "4,000 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -716,7 +391,7 @@
           "transfer": "5,000 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -730,7 +405,7 @@
           "transfer": "6,000 GiB",
           "price_note": "Official standard Basic/Regular monthly cap; usage is billed per second, with a minimum charge.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Basic",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -744,7 +419,7 @@
           "transfer": "4,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Consistent dedicated CPU work such as encoding or analytics. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "CPU-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -758,7 +433,7 @@
           "transfer": "5,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Consistent dedicated CPU work such as encoding or analytics. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "CPU-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -772,7 +447,7 @@
           "transfer": "6,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Consistent dedicated CPU work such as encoding or analytics. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "CPU-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -786,7 +461,7 @@
           "transfer": "7,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Consistent dedicated CPU work such as encoding or analytics. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "CPU-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -800,7 +475,7 @@
           "transfer": "9,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Consistent dedicated CPU work such as encoding or analytics. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "CPU-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -814,7 +489,7 @@
           "transfer": "11,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Consistent dedicated CPU work such as encoding or analytics. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "CPU-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -828,7 +503,7 @@
           "transfer": "4,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Balanced dedicated CPU for sustained application workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "General Purpose",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -842,7 +517,7 @@
           "transfer": "5,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Balanced dedicated CPU for sustained application workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "General Purpose",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -856,7 +531,7 @@
           "transfer": "6,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Balanced dedicated CPU for sustained application workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "General Purpose",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -870,7 +545,7 @@
           "transfer": "7,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Balanced dedicated CPU for sustained application workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "General Purpose",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -884,7 +559,7 @@
           "transfer": "8,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Balanced dedicated CPU for sustained application workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "General Purpose",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -898,7 +573,7 @@
           "transfer": "9,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Balanced dedicated CPU for sustained application workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "General Purpose",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -912,7 +587,7 @@
           "transfer": "4,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Memory-intensive databases and in-memory workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Memory-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -926,7 +601,7 @@
           "transfer": "6,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Memory-intensive databases and in-memory workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Memory-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -940,7 +615,7 @@
           "transfer": "7,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Memory-intensive databases and in-memory workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Memory-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -954,7 +629,7 @@
           "transfer": "8,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Memory-intensive databases and in-memory workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Memory-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -968,7 +643,7 @@
           "transfer": "9,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Memory-intensive databases and in-memory workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Memory-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -982,7 +657,7 @@
           "transfer": "10,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Memory-intensive databases and in-memory workloads. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Memory-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -996,7 +671,7 @@
           "transfer": "4,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Large local NVMe SSD storage and disk-intensive applications. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Storage-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -1010,7 +685,7 @@
           "transfer": "6,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Large local NVMe SSD storage and disk-intensive applications. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Storage-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -1024,7 +699,7 @@
           "transfer": "7,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Large local NVMe SSD storage and disk-intensive applications. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Storage-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -1038,7 +713,7 @@
           "transfer": "8,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Large local NVMe SSD storage and disk-intensive applications. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Storage-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -1052,7 +727,7 @@
           "transfer": "9,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Large local NVMe SSD storage and disk-intensive applications. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Storage-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
@@ -1066,7 +741,7 @@
           "transfer": "10,000 GiB",
           "price_note": "Official Regular-tier dedicated-CPU monthly price. Typical use: Large local NVMe SSD storage and disk-intensive applications. Storage and data transfer are taken from the matching official table row.",
           "source_url": "https://www.digitalocean.com/pricing/droplets",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "family": "Storage-Optimized",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         }
@@ -1077,95 +752,10 @@
       "website": "https://www.hetzner.com",
       "source_url": "https://www.hetzner.com/cloud/general-purpose/",
       "affiliate_url": "",
-      "status": "standard_prices_verified",
+      "status": "no_verified_discount",
       "page_title": "High-performance dedicated cloud server for business",
       "verified_deal_count": 0,
-      "list_prices": [
-        {
-          "model": "CCX13",
-          "monthly_usd": "50.99",
-          "currency": "USD",
-          "cpu": "2 dedicated vCPU",
-          "memory": "8 GB RAM",
-          "storage": "80 GB NVMe",
-          "transfer": "US region: see provider transfer and bandwidth terms",
-          "price_note": "Official HIL1 (Hillsboro, USA) USD monthly price cap, excluding VAT and any separately charged IPv4. Source cross-check: official plan specification page and current official pricing JSON (https://www.hetzner.com/_resources/app/data/bench/cloud_data.json). Hourly metering and region availability apply; checkout may differ.",
-          "source_url": "https://www.hetzner.com/cloud/general-purpose/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "region": "US HIL1",
-          "last_changed_at": "2026-10-30T14:12:43+00:00"
-        },
-        {
-          "model": "CCX23",
-          "monthly_usd": "102.99",
-          "currency": "USD",
-          "cpu": "4 dedicated vCPU",
-          "memory": "16 GB RAM",
-          "storage": "160 GB NVMe",
-          "transfer": "US region: see provider transfer and bandwidth terms",
-          "price_note": "Official HIL1 (Hillsboro, USA) USD monthly price cap, excluding VAT and any separately charged IPv4. Source cross-check: official plan specification page and current official pricing JSON (https://www.hetzner.com/_resources/app/data/bench/cloud_data.json). Hourly metering and region availability apply; checkout may differ.",
-          "source_url": "https://www.hetzner.com/cloud/general-purpose/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "region": "US HIL1",
-          "last_changed_at": "2026-10-30T14:12:43+00:00"
-        },
-        {
-          "model": "CCX33",
-          "monthly_usd": "165.99",
-          "currency": "USD",
-          "cpu": "8 dedicated vCPU",
-          "memory": "32 GB RAM",
-          "storage": "240 GB NVMe",
-          "transfer": "US region: see provider transfer and bandwidth terms",
-          "price_note": "Official HIL1 (Hillsboro, USA) USD monthly price cap, excluding VAT and any separately charged IPv4. Source cross-check: official plan specification page and current official pricing JSON (https://www.hetzner.com/_resources/app/data/bench/cloud_data.json). Hourly metering and region availability apply; checkout may differ.",
-          "source_url": "https://www.hetzner.com/cloud/general-purpose/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "region": "US HIL1",
-          "last_changed_at": "2026-10-30T14:12:43+00:00"
-        },
-        {
-          "model": "CCX43",
-          "monthly_usd": "329.49",
-          "currency": "USD",
-          "cpu": "16 dedicated vCPU",
-          "memory": "64 GB RAM",
-          "storage": "360 GB NVMe",
-          "transfer": "US region: see provider transfer and bandwidth terms",
-          "price_note": "Official HIL1 (Hillsboro, USA) USD monthly price cap, excluding VAT and any separately charged IPv4. Source cross-check: official plan specification page and current official pricing JSON (https://www.hetzner.com/_resources/app/data/bench/cloud_data.json). Hourly metering and region availability apply; checkout may differ.",
-          "source_url": "https://www.hetzner.com/cloud/general-purpose/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "region": "US HIL1",
-          "last_changed_at": "2026-10-30T14:12:43+00:00"
-        },
-        {
-          "model": "CCX53",
-          "monthly_usd": "635.49",
-          "currency": "USD",
-          "cpu": "32 dedicated vCPU",
-          "memory": "128 GB RAM",
-          "storage": "600 GB NVMe",
-          "transfer": "US region: see provider transfer and bandwidth terms",
-          "price_note": "Official HIL1 (Hillsboro, USA) USD monthly price cap, excluding VAT and any separately charged IPv4. Source cross-check: official plan specification page and current official pricing JSON (https://www.hetzner.com/_resources/app/data/bench/cloud_data.json). Hourly metering and region availability apply; checkout may differ.",
-          "source_url": "https://www.hetzner.com/cloud/general-purpose/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "region": "US HIL1",
-          "last_changed_at": "2026-10-30T14:12:43+00:00"
-        },
-        {
-          "model": "CCX63",
-          "monthly_usd": "1014.49",
-          "currency": "USD",
-          "cpu": "48 dedicated vCPU",
-          "memory": "192 GB RAM",
-          "storage": "960 GB NVMe",
-          "transfer": "US region: see provider transfer and bandwidth terms",
-          "price_note": "Official HIL1 (Hillsboro, USA) USD monthly price cap, excluding VAT and any separately charged IPv4. Source cross-check: official plan specification page and current official pricing JSON (https://www.hetzner.com/_resources/app/data/bench/cloud_data.json). Hourly metering and region availability apply; checkout may differ.",
-          "source_url": "https://www.hetzner.com/cloud/general-purpose/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "region": "US HIL1",
-          "last_changed_at": "2026-10-30T14:12:43+00:00"
-        }
-      ]
+      "list_prices": []
     },
     {
       "name": "Hostinger",
@@ -1186,7 +776,7 @@
           "transfer": "4 TB bandwidth",
           "price_note": "24-month prepaid effective promotional monthly price. Higher renewal rate; taxes and region can vary. Published renewal: USD 11.99/month.",
           "source_url": "https://www.hostinger.com/vps-hosting",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1199,7 +789,7 @@
           "transfer": "8 TB bandwidth",
           "price_note": "24-month prepaid effective promotional monthly price. Higher renewal rate; taxes and region can vary. Published renewal: USD 14.99/month.",
           "source_url": "https://www.hostinger.com/vps-hosting",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1212,7 +802,7 @@
           "transfer": "16 TB bandwidth",
           "price_note": "24-month prepaid effective promotional monthly price. Higher renewal rate; taxes and region can vary. Published renewal: USD 28.99/month.",
           "source_url": "https://www.hostinger.com/vps-hosting",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1225,7 +815,7 @@
           "transfer": "32 TB bandwidth",
           "price_note": "24-month prepaid effective promotional monthly price. Higher renewal rate; taxes and region can vary. Published renewal: USD 49.99/month.",
           "source_url": "https://www.hostinger.com/vps-hosting",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         }
       ]
@@ -1235,139 +825,20 @@
       "website": "https://www.ionos.com",
       "source_url": "https://www.ionos.com/servers/vps.html",
       "affiliate_url": "",
-      "status": "verified_discounts",
-      "page_title": "VPS Hosting | Virtual Private Servers | Starting at $4/month",
-      "verified_deal_count": 5,
-      "list_prices": [
-        {
-          "model": "VPS S+",
-          "monthly_usd": "2.00",
-          "currency": "USD",
-          "cpu": "1 vCore",
-          "memory": "2 GB RAM",
-          "storage": "60 GB NVMe",
-          "transfer": "Unlimited traffic (subject to provider terms)",
-          "price_note": "First three months introductory rate with 12-month contract. Later monthly charges differ. Subsequent monthly amount must be checked at checkout.",
-          "source_url": "https://www.ionos.com/servers/vps.html",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "VPS M+",
-          "monthly_usd": "5.00",
-          "currency": "USD",
-          "cpu": "2 vCores",
-          "memory": "4 GB RAM",
-          "storage": "120 GB NVMe",
-          "transfer": "Unlimited traffic (subject to provider terms)",
-          "price_note": "First three months introductory rate with 12-month contract. Later monthly charges differ. Subsequent monthly amount must be checked at checkout.",
-          "source_url": "https://www.ionos.com/servers/vps.html",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "VPS L+",
-          "monthly_usd": "8.00",
-          "currency": "USD",
-          "cpu": "4 vCores",
-          "memory": "8 GB RAM",
-          "storage": "240 GB NVMe",
-          "transfer": "Unlimited traffic (subject to provider terms)",
-          "price_note": "First three months introductory rate with 12-month contract. Later monthly charges differ. Subsequent monthly amount must be checked at checkout.",
-          "source_url": "https://www.ionos.com/servers/vps.html",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "VPS XL+",
-          "monthly_usd": "14.00",
-          "currency": "USD",
-          "cpu": "8 vCores",
-          "memory": "16 GB RAM",
-          "storage": "480 GB NVMe",
-          "transfer": "Unlimited traffic (subject to provider terms)",
-          "price_note": "First three months introductory rate with 12-month contract. Later monthly charges differ. Subsequent monthly amount must be checked at checkout.",
-          "source_url": "https://www.ionos.com/servers/vps.html",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "VPS XXL+",
-          "monthly_usd": "20.00",
-          "currency": "USD",
-          "cpu": "12 vCores",
-          "memory": "24 GB RAM",
-          "storage": "720 GB NVMe",
-          "transfer": "Unlimited traffic (subject to provider terms)",
-          "price_note": "First three months introductory rate with 12-month contract. Later monthly charges differ. Subsequent monthly amount must be checked at checkout.",
-          "source_url": "https://www.ionos.com/servers/vps.html",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        }
-      ]
+      "status": "no_verified_discount",
+      "page_title": "VPS Hosting | Virtual Private Servers | IONOS",
+      "verified_deal_count": 0,
+      "list_prices": []
     },
     {
       "name": "DreamHost",
       "website": "https://www.dreamhost.com",
       "source_url": "https://www.dreamhost.com/hosting/vps/",
       "affiliate_url": "",
-      "status": "verified_discounts",
+      "status": "no_verified_discount",
       "page_title": "VPS Hosting with Full Root Access | DreamHost",
-      "verified_deal_count": 4,
-      "list_prices": [
-        {
-          "model": "Stack 4",
-          "monthly_usd": "8.99",
-          "currency": "USD",
-          "cpu": "2 vCPU AMD EPYC",
-          "memory": "4 GB RAM",
-          "storage": "75 GB NVMe SSD",
-          "transfer": "Unmetered Bandwidth",
-          "price_note": "Monthly plan promotional rate for first three months, then advertised renewal rate. Tax may apply. Published renewal: USD 15.99/month.",
-          "source_url": "https://www.dreamhost.com/hosting/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Stack 8",
-          "monthly_usd": "13.99",
-          "currency": "USD",
-          "cpu": "2 vCPU AMD EPYC",
-          "memory": "8 GB RAM",
-          "storage": "150 GB NVMe SSD",
-          "transfer": "Unmetered Bandwidth",
-          "price_note": "Monthly plan promotional rate for first three months, then advertised renewal rate. Tax may apply. Published renewal: USD 21.99/month.",
-          "source_url": "https://www.dreamhost.com/hosting/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Stack 16",
-          "monthly_usd": "22.99",
-          "currency": "USD",
-          "cpu": "4 vCPU AMD EPYC",
-          "memory": "16 GB RAM",
-          "storage": "250 GB NVMe SSD",
-          "transfer": "Unmetered Bandwidth",
-          "price_note": "Monthly plan promotional rate for first three months, then advertised renewal rate. Tax may apply. Published renewal: USD 34.99/month.",
-          "source_url": "https://www.dreamhost.com/hosting/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Stack 32",
-          "monthly_usd": "45.99",
-          "currency": "USD",
-          "cpu": "8 vCPU AMD EPYC",
-          "memory": "32 GB RAM",
-          "storage": "450 GB NVMe SSD",
-          "transfer": "Unmetered Bandwidth",
-          "price_note": "Monthly plan promotional rate for first three months, then advertised renewal rate. Tax may apply. Published renewal: USD 59.99/month.",
-          "source_url": "https://www.dreamhost.com/hosting/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        }
-      ]
+      "verified_deal_count": 0,
+      "list_prices": []
     },
     {
       "name": "InMotion Hosting",
@@ -1384,9 +855,9 @@
       "website": "https://ultahost.com",
       "source_url": "https://ultahost.com/vps-hosting",
       "affiliate_url": "",
-      "status": "verified_discounts",
+      "status": "no_verified_discount",
       "page_title": "Managed VPS Hosting | Unlimited Bandwidth VPS Server - UltaHost",
-      "verified_deal_count": 4,
+      "verified_deal_count": 0,
       "list_prices": []
     },
     {
@@ -1408,7 +879,7 @@
           "transfer": "See official regional terms",
           "price_note": "Official USD starting monthly price, not a guaranteed checkout total; taxes and chosen settings may differ.",
           "source_url": "https://us.ovhcloud.com/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
         {
@@ -1421,7 +892,7 @@
           "transfer": "See official regional terms",
           "price_note": "Official USD starting monthly price, not a guaranteed checkout total; taxes and chosen settings may differ.",
           "source_url": "https://us.ovhcloud.com/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
         {
@@ -1434,7 +905,7 @@
           "transfer": "See official regional terms",
           "price_note": "Official USD starting monthly price, not a guaranteed checkout total; taxes and chosen settings may differ.",
           "source_url": "https://us.ovhcloud.com/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
         {
@@ -1447,7 +918,7 @@
           "transfer": "See official regional terms",
           "price_note": "Official USD starting monthly price, not a guaranteed checkout total; taxes and chosen settings may differ.",
           "source_url": "https://us.ovhcloud.com/vps/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         }
       ]
@@ -1457,50 +928,10 @@
       "website": "https://www.kamatera.com",
       "source_url": "https://www.kamatera.com/solutions/vps-hosting/",
       "affiliate_url": "",
-      "status": "standard_prices_verified",
-      "page_title": "VPS Hosting From $4/Month | Kamatera",
+      "status": "robots_blocked",
+      "page_title": "",
       "verified_deal_count": 0,
-      "list_prices": [
-        {
-          "model": "Basic",
-          "monthly_usd": "4.00",
-          "currency": "USD",
-          "cpu": "1 vCPU",
-          "memory": "1 GB RAM",
-          "storage": "20 GB NVMe SSD",
-          "transfer": "5 TB Internet Traffic",
-          "price_note": "Recommended VPS configuration at published monthly rate; add-ons and region choices can affect checkout.",
-          "source_url": "https://www.kamatera.com/solutions/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Standard",
-          "monthly_usd": "25.00",
-          "currency": "USD",
-          "cpu": "2 vCPU",
-          "memory": "2 GB RAM",
-          "storage": "20 GB NVMe SSD",
-          "transfer": "5 TB Internet Traffic",
-          "price_note": "Recommended VPS configuration at published monthly rate; add-ons and region choices can affect checkout.",
-          "source_url": "https://www.kamatera.com/solutions/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Pro",
-          "monthly_usd": "39.00",
-          "currency": "USD",
-          "cpu": "2 vCPU",
-          "memory": "4 GB RAM",
-          "storage": "20 GB NVMe SSD",
-          "transfer": "5 TB Internet Traffic",
-          "price_note": "Recommended VPS configuration at published monthly rate; add-ons and region choices can affect checkout.",
-          "source_url": "https://www.kamatera.com/solutions/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        }
-      ]
+      "list_prices": []
     },
     {
       "name": "Cloudways",
@@ -1521,7 +952,7 @@
           "transfer": "1 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1534,7 +965,7 @@
           "transfer": "2 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1547,7 +978,7 @@
           "transfer": "4 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1560,7 +991,7 @@
           "transfer": "5 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1573,7 +1004,7 @@
           "transfer": "6 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1586,7 +1017,7 @@
           "transfer": "7 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1599,7 +1030,7 @@
           "transfer": "8 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1612,7 +1043,7 @@
           "transfer": "9 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1625,7 +1056,7 @@
           "transfer": "10 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1638,7 +1069,7 @@
           "transfer": "11 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         },
         {
@@ -1651,7 +1082,7 @@
           "transfer": "12 TB Bandwidth",
           "price_note": "Official Cloudways managed DigitalOcean Standard monthly hosting rate, excluding taxes. This is Cloudways billing, not a DigitalOcean direct price; offsite backups and optional services may incur extra charges.",
           "source_url": "https://www.cloudways.com/en/vps-hosting.php",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:12:43+00:00"
         }
       ]
@@ -1705,7 +1136,7 @@
           "transfer": "1 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1718,7 +1149,7 @@
           "transfer": "2 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1731,7 +1162,7 @@
           "transfer": "2 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1744,7 +1175,7 @@
           "transfer": "2 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1757,7 +1188,7 @@
           "transfer": "3 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1770,7 +1201,7 @@
           "transfer": "4 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1783,7 +1214,7 @@
           "transfer": "5 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1796,7 +1227,7 @@
           "transfer": "6 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1809,7 +1240,7 @@
           "transfer": "8 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1822,7 +1253,7 @@
           "transfer": "9 TB",
           "price_note": "Unmanaged Linux VPS advertised USD monthly rate; billing term, taxes and extras require checkout confirmation.",
           "source_url": "https://www.hostwinds.com/vps/unmanaged-linux",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         }
       ]
@@ -1835,60 +1266,7 @@
       "status": "verified_discounts",
       "page_title": "VPS Hosting | HostArmada",
       "verified_deal_count": 4,
-      "list_prices": [
-        {
-          "model": "Spark",
-          "monthly_usd": "3.69",
-          "currency": "USD",
-          "cpu": "1 CPU",
-          "memory": "1 GB RAM",
-          "storage": "40 GB NVMe",
-          "transfer": "2 TB",
-          "price_note": "Promotional effective USD monthly price for the selected 12-month billing cycle; renewal may differ. Official displayed regular price: USD 8.20/month.",
-          "source_url": "https://hostarmada.com/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Flux",
-          "monthly_usd": "5.18",
-          "currency": "USD",
-          "cpu": "2 CPU",
-          "memory": "4 GB RAM",
-          "storage": "80 GB NVMe",
-          "transfer": "4 TB",
-          "price_note": "Promotional effective USD monthly price for the selected 12-month billing cycle; renewal may differ. Official displayed regular price: USD 11.52/month.",
-          "source_url": "https://hostarmada.com/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Fusion",
-          "monthly_usd": "9.67",
-          "currency": "USD",
-          "cpu": "4 CPU",
-          "memory": "8 GB RAM",
-          "storage": "160 GB NVMe",
-          "transfer": "5 TB",
-          "price_note": "Promotional effective USD monthly price for the selected 12-month billing cycle; renewal may differ. Official displayed regular price: USD 21.48/month.",
-          "source_url": "https://hostarmada.com/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Ignition",
-          "monthly_usd": "19.00",
-          "currency": "USD",
-          "cpu": "8 CPU",
-          "memory": "16 GB RAM",
-          "storage": "320 GB NVMe",
-          "transfer": "8 TB",
-          "price_note": "Promotional effective USD monthly price for the selected 12-month billing cycle; renewal may differ. Official displayed regular price: USD 42.23/month.",
-          "source_url": "https://hostarmada.com/vps-hosting/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        }
-      ]
+      "list_prices": []
     },
     {
       "name": "Atlantic.Net",
@@ -1919,7 +1297,7 @@
           "transfer": "250 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1932,7 +1310,7 @@
           "transfer": "250 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1945,7 +1323,7 @@
           "transfer": "250 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1958,7 +1336,7 @@
           "transfer": "250 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1971,7 +1349,7 @@
           "transfer": "500 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1984,7 +1362,7 @@
           "transfer": "500 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -1997,7 +1375,7 @@
           "transfer": "500 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2010,7 +1388,7 @@
           "transfer": "500 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2023,7 +1401,7 @@
           "transfer": "500 Mbit/s port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2036,7 +1414,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2049,7 +1427,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2062,7 +1440,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2075,7 +1453,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2088,7 +1466,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2101,7 +1479,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2114,7 +1492,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2127,7 +1505,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2140,7 +1518,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2153,20 +1531,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Premium 32GB / 8 vCPU / 200GB",
-          "monthly_usd": "216.00",
-          "currency": "USD",
-          "cpu": "8 vCPU",
-          "memory": "32 GB RAM",
-          "storage": "200 GB MaxIOPS",
-          "transfer": "1 Gbps port; zero-cost egress, fair use",
-          "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
-          "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2179,7 +1544,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2192,7 +1557,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2205,20 +1570,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Premium 64GB / 32 vCPU / 300GB",
-          "monthly_usd": "698.00",
-          "currency": "USD",
-          "cpu": "32 vCPU",
-          "memory": "64 GB RAM",
-          "storage": "300 GB MaxIOPS",
-          "transfer": "1 Gbps port; zero-cost egress, fair use",
-          "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
-          "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2231,7 +1583,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2244,7 +1596,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2257,20 +1609,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
-          "last_changed_at": "2026-10-30T14:40:29+00:00"
-        },
-        {
-          "model": "Premium 128GB / 32 vCPU / 400GB",
-          "monthly_usd": "868.00",
-          "currency": "USD",
-          "cpu": "32 vCPU",
-          "memory": "128 GB RAM",
-          "storage": "400 GB MaxIOPS",
-          "transfer": "1 Gbps port; zero-cost egress, fair use",
-          "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
-          "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2283,7 +1622,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2296,7 +1635,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2309,7 +1648,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2322,7 +1661,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         },
         {
@@ -2335,7 +1674,7 @@
           "transfer": "1 Gbps port; zero-cost egress, fair use",
           "price_note": "USD global monthly cap with hourly billing; tax excluded and zero-cost egress subject to Fair Transfer Policy.",
           "source_url": "https://upcloud.com/global/pricing/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T14:40:29+00:00"
         }
       ]
@@ -2385,8 +1724,8 @@
       "website": "https://www.hostzealot.com",
       "source_url": "https://www.hostzealot.com/vps",
       "affiliate_url": "",
-      "status": "fetch_failed",
-      "page_title": "",
+      "status": "parser_not_implemented",
+      "page_title": "VPS hosting - cheap virtual server with 99.9% uptime work | HostZealot",
       "verified_deal_count": 0,
       "list_prices": []
     },
@@ -2429,7 +1768,7 @@
           "transfer": "Unmetered (fair-use conditions apply)",
           "price_note": "Official listed monthly rate for a KVM slice, not a time-limited discount; availability is not verified.",
           "source_url": "https://buyvm.net/kvm-dedicated-server-slices/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
         {
@@ -2442,7 +1781,7 @@
           "transfer": "Unmetered (fair-use conditions apply)",
           "price_note": "Official listed monthly rate for a KVM slice, not a time-limited discount; availability is not verified.",
           "source_url": "https://buyvm.net/kvm-dedicated-server-slices/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         },
         {
@@ -2455,7 +1794,7 @@
           "transfer": "Unmetered (fair-use conditions apply)",
           "price_note": "Official listed monthly rate for a KVM slice, not a time-limited discount; availability is not verified.",
           "source_url": "https://buyvm.net/kvm-dedicated-server-slices/",
-          "checked_at": "2026-10-30T14:48:22+00:00",
+          "checked_at": "2026-12-04T05:23:05+00:00",
           "last_changed_at": "2026-10-30T13:49:35+00:00"
         }
       ]
@@ -2465,76 +1804,212 @@
       "website": "https://www.netcup.com",
       "source_url": "https://www.netcup.com/en/server/vps",
       "affiliate_url": "",
-      "status": "parser_not_implemented",
-      "page_title": "VPS hosting with top performance & best conditions | netcupnetcup - Webhosting, Server & Domainsnetcup - Webhosting, Server & Domains",
+      "status": "manual_quote_expired",
+      "page_title": "",
+      "verified_deal_count": 0,
+      "list_prices": []
+    },
+    {
+      "name": "Linode",
+      "website": "https://www.akamai.com",
+      "source_url": "https://www.akamai.com/cloud/pricing/cpu",
+      "affiliate_url": "",
+      "status": "manual_quote_expired",
+      "page_title": "",
+      "verified_deal_count": 0,
+      "list_prices": []
+    },
+    {
+      "name": "Vultr",
+      "website": "https://www.vultr.com",
+      "source_url": "https://www.vultr.com/pricing/",
+      "affiliate_url": "",
+      "status": "manual_quote_expired",
+      "page_title": "",
       "verified_deal_count": 0,
       "list_prices": []
     }
   ],
   "warnings": [
-    "HostZealot: ValueError - source exceeds 2 MB"
+    "Kamatera: PermissionError - robots.txt inaccessible or disallows URL"
   ],
-  "dedicated_prices": [
-    {
-      "model": "Aspire",
-      "monthly_usd": "35.00",
-      "currency": "USD",
-      "cpu": "4 Core / 8 Thread",
-      "memory": "16GB DDR3 RAM",
-      "storage": "960GB SSD",
-      "transfer": "1Gbps Unmetered Bandwidth",
-      "source_url": "https://www.inmotionhosting.com/dedicated-servers",
-      "checked_at": "2026-10-30T14:48:22+00:00",
-      "price_note": "12-month price; renews at USD 49.99/month."
-    },
-    {
-      "model": "Essential",
-      "monthly_usd": "99.99",
-      "currency": "USD",
-      "cpu": "4 Core / 8 Thread",
-      "memory": "64GB DDR4 RAM",
-      "storage": "2TB SSD",
-      "transfer": "1Gbps Unmetered Bandwidth",
-      "source_url": "https://www.inmotionhosting.com/dedicated-servers",
-      "checked_at": "2026-10-30T14:48:22+00:00",
-      "price_note": "12-month price; renews at USD 99.99/month."
-    },
-    {
-      "model": "Advanced",
-      "monthly_usd": "149.99",
-      "currency": "USD",
-      "cpu": "6 Core / 12 Thread",
-      "memory": "64GB DDR4 RAM",
-      "storage": "2x1.92TB SSD",
-      "transfer": "1Gbps Unmetered Bandwidth",
-      "source_url": "https://www.inmotionhosting.com/dedicated-servers",
-      "checked_at": "2026-10-30T14:48:22+00:00",
-      "price_note": "12-month price; renews at USD 149.99/month."
-    },
-    {
-      "model": "Elite",
-      "monthly_usd": "169.99",
-      "currency": "USD",
-      "cpu": "8 Core / 16 Thread",
-      "memory": "128GB DDR4 RAM",
-      "storage": "2x1.92TB NVMe SSD",
-      "transfer": "1Gbps Unmetered Bandwidth",
-      "source_url": "https://www.inmotionhosting.com/dedicated-servers",
-      "checked_at": "2026-10-30T14:48:22+00:00",
-      "price_note": "12-month introductory price; renews at USD 199.99/month."
-    },
-    {
-      "model": "CC-2000",
-      "monthly_usd": "329.99",
-      "currency": "USD",
-      "cpu": "24 Core / 48 Thread",
-      "memory": "256GB DDR4 RAM",
-      "storage": "2x2TB NVMe SSD",
-      "transfer": "3Gbps - 10Gbps Unmetered Bandwidth",
-      "source_url": "https://www.inmotionhosting.com/dedicated-servers",
-      "checked_at": "2026-10-30T14:48:22+00:00",
-      "price_note": "12-month price; renews at USD 329.99/month."
-    }
-  ],
-  "generated_at": "2026-10-30T14:48:22+00:00"
+  "dedicated_prices": [],
+  "generated_at": "2026-12-04T05:23:05+00:00",
+  "review": {
+    "attempted_at": "2026-12-04T05:23:05+00:00",
+    "scope": "all configured providers",
+    "provider_results": [
+      {
+        "provider": "DigitalOcean",
+        "status": "standard_prices_verified",
+        "plans": 31,
+        "discounts": 0
+      },
+      {
+        "provider": "Hetzner",
+        "status": "no_verified_discount",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Hostinger",
+        "status": "verified_discounts",
+        "plans": 4,
+        "discounts": 4
+      },
+      {
+        "provider": "IONOS",
+        "status": "no_verified_discount",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "DreamHost",
+        "status": "no_verified_discount",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "InMotion Hosting",
+        "status": "verified_discounts",
+        "plans": 0,
+        "discounts": 4
+      },
+      {
+        "provider": "Ultahost",
+        "status": "no_verified_discount",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "OVHcloud",
+        "status": "standard_prices_verified",
+        "plans": 4,
+        "discounts": 0
+      },
+      {
+        "provider": "Kamatera",
+        "status": "robots_blocked",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Cloudways",
+        "status": "standard_prices_verified",
+        "plans": 11,
+        "discounts": 0
+      },
+      {
+        "provider": "ScalaHosting",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "GreenGeeks",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "AccuWeb Hosting",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Hostwinds",
+        "status": "standard_prices_verified",
+        "plans": 10,
+        "discounts": 0
+      },
+      {
+        "provider": "HostArmada",
+        "status": "verified_discounts",
+        "plans": 0,
+        "discounts": 4
+      },
+      {
+        "provider": "Atlantic.Net",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "UpCloud",
+        "status": "standard_prices_verified",
+        "plans": 30,
+        "discounts": 0
+      },
+      {
+        "provider": "KnownHost",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Verpex",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Webdock",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "TMDHosting",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "HostZealot",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "HostHatch",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Hosting.com",
+        "status": "parser_not_implemented",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "BuyVM",
+        "status": "standard_prices_verified",
+        "plans": 3,
+        "discounts": 0
+      },
+      {
+        "provider": "Netcup",
+        "status": "manual_quote_expired",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Linode",
+        "status": "manual_quote_expired",
+        "plans": 0,
+        "discounts": 0
+      },
+      {
+        "provider": "Vultr",
+        "status": "manual_quote_expired",
+        "plans": 0,
+        "discounts": 0
+      }
+    ],
+    "verified_plan_count": 93,
+    "verified_discount_count": 12,
+    "coverage": "partial"
+  }
 }

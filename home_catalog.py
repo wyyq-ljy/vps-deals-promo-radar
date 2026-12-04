@@ -86,5 +86,9 @@ def catalog(data, pricing_cards, offers):
         snapshot=checked(max([p['checked_at'] for _,_,_,_,p,_ in rows] + [x['verified_at'] for x in offers] + ['Unknown' if not (rows or offers) else ''])),
         featured=featured_deals(offers),
         plan_rows=''.join(rendered),
-        provider_tiles=''.join(x[3] for x in providers),
+        provider_tiles=''.join(x[3] for x in providers) + ''.join(
+            f'<a class="provider-tile" href="/providers/{slug(name)}/"><strong>{e(name)}</strong>'
+            f'<span>{sum(x["provider"] == name for x in offers)} verified discount records</span>'
+            '<span class="provider-cta">View verified offers →</span></a>'
+            for name in sorted({x['provider'] for x in offers} - {x[2] for x in providers})),
     )

@@ -81,7 +81,15 @@ def catalog(data, pricing_cards, offers):
             f'<td>{e(p["storage"])}<small>{e(p.get("transfer") or "See source")}</small></td>'
             f'<td><small>{e(note)}</small><small class="checked">Source checked {checked(p["checked_at"])} · {e(evidence)}</small></td>'
             f'<td><a class="detail-link" href="{e(route)}">Details →</a></td></tr>')
+    usd_budget_rows = [x for x in rows if x[0] == 'USD' and x[1] < Decimal('5')]
+    # This is a count of published rates, not checkout quotes or stock.
+    budget_answer = (
+        f'{len(usd_budget_rows)} published USD plans from '
+        f'{len({x[2] for x in usd_budget_rows})} providers currently list a monthly rate under $5.'
+        if usd_budget_rows else 'No currently published USD plan lists a monthly rate under $5.'
+    )
     return dict(
+        budget_answer=e(budget_answer),
         plan_count=len(rows), provider_count=len({x[2] for x in providers} | {x['provider'] for x in offers}), deal_count=len(offers),
         snapshot=checked(max([p['checked_at'] for _,_,_,_,p,_ in rows] + [x['verified_at'] for x in offers] + ['Unknown' if not (rows or offers) else ''])),
         featured=featured_deals(offers),

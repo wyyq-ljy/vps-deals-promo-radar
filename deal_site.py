@@ -80,7 +80,7 @@ def short_card(item):
 def _renewal_increase_html(item):
     promo = money(item["promo_monthly_usd"])
     renewal = money(item.get("renewal_monthly_usd"))
-    if promo is None or renewal is None or renewal <= promo:
+    if promo is None or promo <= 0 or renewal is None or renewal <= promo:
         return ""
 
     increase = (renewal - promo).quantize(Decimal("0.01"))

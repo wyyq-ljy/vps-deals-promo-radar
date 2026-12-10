@@ -84,6 +84,25 @@ class SEOAndAutomation(unittest.TestCase):
         png = (build.OUT / "og-card.png").read_bytes()
         self.assertTrue(png.startswith(b"\x89PNG\r\n\x1a\n"))
 
+    def test_deal_pages_show_provider_comparisons_and_real_first_term_costs(self):
+        build.build()
+
+        hostinger = (build.OUT / "deals/hostinger-kvm-8/index.html").read_text("utf-8")
+        self.assertIn("Compare Hostinger plans", hostinger)
+        self.assertIn('href="/deals/hostinger-kvm-4/"', hostinger)
+        self.assertIn("KVM 4", hostinger)
+        self.assertIn("Current page", hostinger)
+        self.assertIn("Total first-term payment:", hostinger)
+        self.assertIn("623.76", hostinger)
+        self.assertIn("prepaid for 24 months", hostinger)
+        self.assertIn("&#36;24.00/mo more", hostinger)
+        self.assertIn("92% higher", hostinger)
+
+        hostarmada = (build.OUT / "deals/hostarmada-spark/index.html").read_text("utf-8")
+        self.assertIn("Compare HostArmada plans", hostarmada)
+        self.assertIn("Not separately stated", hostarmada)
+        self.assertNotIn("Total first-term payment:", hostarmada)
+
     def test_no_expired_deals_or_guessed_expiration(self):
         original = dict(self.data["offers"][0])
         expired = {**original, "valid_until": "2020-01-01"}

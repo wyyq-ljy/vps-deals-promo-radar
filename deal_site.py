@@ -77,24 +77,105 @@ def short_card(item):
     )
 
 
+def _renewal_increase_html(item):
+    promo = money(item["promo_monthly_usd"])
+    renewal = money(item.get("renewal_monthly_usd"))
+    if promo is None or promo <= 0 or renewal is None or renewal <= promo:
+        return ""
+
+    increase = (renewal - promo).quantize(Decimal("0.01"))
+    percent = int(((renewal - promo) * Decimal(100) / promo).quantize(Decimal("1")))
+    return (
+        f'<p>After the introductory period, the published renewal rate is '
+        f'<strong>&#36;{e(item["renewal_monthly_usd"])}/mo</strong> — '
+        f'&#36;{increase:.2f}/mo more ({percent}% higher than the introductory monthly equivalent).</p>'
+    )
+
+
+def _provider_plan_comparison(current, offers):
+    if len(offers) < 2:
+        return ""
+
+    ordered = sorted(
+        offers,
+        key=lambda offer: (
+            money(offer["promo_monthly_usd"]) or Decimal("Infinity"),
+            offer["plan"].lower(),
+        ),
+    )
+    rows = []
+    for offer in ordered:
+        if offer["id"] == current["id"]:
+            plan = f'<strong>{e(offer["plan"])}</strong><br><small>Current page</small>'
+        else:
+            plan = f'<a href="/{route_for(offer)}">{e(offer["plan"])}</a>'
+
+        specs = " · ".join(
+            e(offer[key]) for key in ("vcpus", "memory", "disk")
+        )
+        upfront = (
+            f'&#36;{e(offer["upfront_usd"])} prepaid'
+            if offer.get("upfront_usd")
+            else "Not separately stated"
+        )
+        renewal = (
+            f'&#36;{e(offer["renewal_monthly_usd"])}/mo'
+            if offer.get("renewal_monthly_usd")
+            else "Not published in checked source"
+        )
+        rows.append(
+            "<tr>"
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{plan}</td>'
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9;white-space:nowrap">'
+            f'&#36;{e(offer["promo_monthly_usd"])}/mo</td>'
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{specs}</td>'
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9;white-space:nowrap">'
+            f'{offer["promo_months"]} months</td>'
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{upfront}</td>'
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9;white-space:nowrap">{renewal}</td>'
+            f'<td style="padding:10px;border-bottom:1px solid #e2e5e9">{e(offer["contract_note"])}</td>'
+            "</tr>"
+        )
+
+    return (
+        f'<section class="card"><h2>Compare {e(current["provider"])} plans</h2>'
+        '<p>Compare verified introductory monthly equivalents, resources, billing conditions '
+        'and published renewal rates. “Not separately stated” does not mean there is no upfront charge; '
+        'confirm the checkout total before ordering.</p>'
+        '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:left">'
+        '<thead><tr><th scope="col">Plan</th><th scope="col">Intro rate</th>'
+        '<th scope="col">Resources</th><th scope="col">Promo period</th>'
+        '<th scope="col">First-term payment</th><th scope="col">Renewal</th>'
+        '<th scope="col">Billing condition</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table></div></section>'
+    )
+
+
 def build_deals(items, page, save, brand, base="", affiliate_links=None):
     affiliate_links = affiliate_links or {}
     routes, grouped = [], defaultdict(list)
     for item in items:
         grouped[item["provider"]].append(item)
+
+    for item in items:
         route = route_for(item)
         routes.append(route)
         old, current, saved = (item[k] for k in (
             "regular_monthly_usd", "promo_monthly_usd", "savings_monthly_usd"))
         title = f'{item["provider"]} {item["plan"]}: save {item["discount_percent"]}% for {item["promo_months"]} months | {brand}'
-        desc = (f'{item["plan"]} verified official offer: regular USD {old}/mo, '
-                f'promotional USD {current}/mo for {item["promo_months"]} months. '
-                f'Conditions apply; checked {item["verified_at"]}.')
+        desc = (f'{item["provider"]} {item["plan"]}: verified USD {current}/mo introductory rate '
+                f'for {item["promo_months"]} months. Compare resources, first-term payment and renewal. '
+                f'Checked {item["verified_at"][:10]}.')
         renewal = (f'<p>Advertised renewal: &#36;{e(item["renewal_monthly_usd"])}/month after the initial term.</p>'
                    if item.get("renewal_monthly_usd") else
-                   '<p>Post-promotion rate: confirm in the official checkout before purchase.</p>')
-        upfront = (f'<p>Initial payment: &#36;{e(item["upfront_usd"])} prepaid.</p>'
-                   if item.get("upfront_usd") else '')
+                   '<p>Post-promotion rate: not published in the checked source; confirm the official checkout before purchase.</p>')
+        renewal += _renewal_increase_html(item)
+        upfront = (
+            f'<p><strong>Total first-term payment:</strong> &#36;{e(item["upfront_usd"])} prepaid '
+            f'for {item["promo_months"]} months (effective &#36;{e(item["promo_monthly_usd"])}/month before taxes).</p>'
+            if item.get("upfront_usd") else ''
+        )
+        provider_plans_html = _provider_plan_comparison(item, grouped[item["provider"]])
         offer_schema = {
             "@type": "Offer", "price": current,
             "priceCurrency": item["currency"], "url": item["offer_url"],
@@ -138,6 +219,7 @@ def build_deals(items, page, save, brand, base="", affiliate_links=None):
             region=e(item.get("region", "Choose in checkout")),
             source_url=e(item["source_url"]), offer_url=e(checkout_url),
             checkout_label=e(checkout_label), checkout_rel=e(checkout_rel),
+            provider_plans_html=provider_plans_html,
             structured_data=structured,
         )
         save(route + "index.html", page(title, desc, body, route))

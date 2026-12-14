@@ -2,6 +2,7 @@
 # ::RULE{read:config + official data; omit unverifiable Offer schema}
 # ::BOUNDARY{never:invent canonical origin or price}
 """Build accessible SEO-oriented static landing/provider pages with stdlib."""
+import csv
 import html
 import json
 import os
@@ -251,7 +252,34 @@ def build():
                 generated.unlink()
     save('404.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"></head><body><h1>404 – Page not found</h1><p>This offer may have expired or been withdrawn.</p><a href="/">See verified VPS deals</a></body></html>')
     save('robots.txt', ('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n') if host_ok else 'User-agent: *\nDisallow: /\n')
-    # Independent comparison: keep assets isolated and use the configured origin.
+    # Publish the default comparison in the HTML for readers without JavaScript.
+    # The CSV is the verified default export; JavaScript keeps filtered exports.
+    ddos_source = ROOT/'templates'/'ddos-protected-vps'
+    with (ddos_source/'ddos-protected-vps.csv').open(encoding='utf-8-sig', newline='') as source:
+        headings, *ddos_plans = csv.reader(source)
+    ddos_rows = []
+    for plan in ddos_plans:
+        cells = []
+        for i, (heading, value) in enumerate(zip(headings, plan, strict=True)):
+            if i == 6:
+                checked, pricing, protection = value.split(' | ')
+                sources = []
+                for url, title in ((pricing, 'Official pricing'), (protection, 'Protection details')):
+                    parsed = urlparse(url)
+                    if parsed.scheme != 'https' or not parsed.hostname:
+                        raise ValueError('Invalid DDoS provider source URL')
+                    sources.append(f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{title}</a>')
+                cell = '<br>'.join([e(checked), *sources])
+            elif i in (1, 3):
+                primary, _, note = value.partition(' | ')
+                css = (' class="badge add-on"' if primary == 'Paid add-on' else ' class="badge"') if i == 3 else ''
+                cell = f'<span{css}>{e(primary)}</span>'
+                if note:
+                    cell += f'<small>{e(note)}</small>'
+            else:
+                cell = e(value)
+            cells.append(f'<td data-label="{e(heading)}"><div>{cell}</div></td>')
+        ddos_rows.append('<tr>' + ''.join(cells) + '</tr>')
     ddos_route = 'ddos-protected-vps/'
     for filename in ('index.html', 'style.css', 'app.js', 'ddos-protected-vps.csv'):
         asset = ROOT/'templates'/ddos_route/filename
@@ -260,6 +288,10 @@ def build():
             canonical = '<link rel="canonical" href="https://vps.madebyyong.com/ddos-protected-vps/">'
             replacement = (f'<link rel="canonical" href="{e(base)}/{ddos_route}">' if host_ok
                            else '<meta name="robots" content="noindex,follow">')
+            content = content.replace('<tbody></tbody>', '<tbody>' + ''.join(ddos_rows) + '</tbody>', 1)
+            count = f'{len(ddos_rows)} of {len(ddos_rows)} providers'
+            content = content.replace('<span id="count" aria-live="polite"></span>',
+                                      f'<span id="count" aria-live="polite">{count}</span>', 1)
             save(ddos_route+filename, content.replace(canonical, replacement))
         else:
             target = OUT/ddos_route/filename

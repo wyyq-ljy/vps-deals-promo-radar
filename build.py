@@ -251,7 +251,21 @@ def build():
                 generated.unlink()
     save('404.html', '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"></head><body><h1>404 – Page not found</h1><p>This offer may have expired or been withdrawn.</p><a href="/">See verified VPS deals</a></body></html>')
     save('robots.txt', ('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n') if host_ok else 'User-agent: *\nDisallow: /\n')
-    routes=['','compare/']+item_list+pricing_routes+deal_routes
+    # Independent comparison: keep assets isolated and use the configured origin.
+    ddos_route = 'ddos-protected-vps/'
+    for filename in ('index.html', 'style.css', 'app.js', 'ddos-protected-vps.csv'):
+        asset = ROOT/'templates'/ddos_route/filename
+        if filename == 'index.html':
+            content = asset.read_text('utf-8')
+            canonical = '<link rel="canonical" href="https://vps.madebyyong.com/ddos-protected-vps/">'
+            replacement = (f'<link rel="canonical" href="{e(base)}/{ddos_route}">' if host_ok
+                           else '<meta name="robots" content="noindex,follow">')
+            save(ddos_route+filename, content.replace(canonical, replacement))
+        else:
+            target = OUT/ddos_route/filename
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(asset.read_bytes())
+    routes=['','compare/',ddos_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

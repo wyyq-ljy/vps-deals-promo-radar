@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDoS Protected VPS Comparison | Made by Yong</title>
+<meta name="description" content="Compare DDoS protected VPS plans sold in the United States. Filter by price, protection mode and stated game support, then export the sourcing checklist.">
+<link rel="canonical" href="https://vps.madebyyong.com/ddos-protected-vps/">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+
+</head>
+<body>
+<header class="masthead"><div><a href="https://vps.madebyyong.com/">MADE BY YONG</a><span>HOSTING RESEARCH</span></div></header>
+<main>
+  <section aria-labelledby="title">
+    <div class="title-line"><div><h1 id="title">DDoS Protected VPS</h1><p>Compare US-available plans, public prices, and protection terms for game servers.</p></div><button id="export" class="primary">Download CSV <span aria-hidden="true">↓</span></button></div>
+    <div class="panel">
+      <div class="filters">
+        <label>Price range<select id="price"><option value="all">Any price</option><option value="low">Under $5 USD</option><option value="mid">$5–$9.99 USD</option><option value="high">$10 USD and up</option><option value="eur">EUR plans</option></select></label>
+        <label>Game support<select id="game"><option value="all">Any policy</option><option value="yes">Officially advertised</option><option value="unknown">Not stated for this plan</option></select></label>
+        <label>Protection<select id="mode"><option value="all">Any mode</option><option value="included">Included</option><option value="add-on">Paid add-on</option></select></label>
+        <label>Sort by<select id="sort"><option value="price">Price: low to high</option><option value="ddos">Published Gbps</option><option value="traffic">Monthly traffic</option><option value="gaming">Game support first</option></select></label>
+        <button id="reset" class="plain">Reset</button>
+      </div>
+      <div class="status"><span id="count" aria-live="polite"></span><span>Price sorting groups USD and EUR</span></div>
+      <table id="plans" aria-label="DDoS protected VPS plans">
+        <thead><tr><th scope="col">Provider</th><th scope="col">Entry price</th><th scope="col">DDoS spec</th><th scope="col">Protection mode</th><th scope="col">Location and bandwidth</th><th scope="col">Game server limits</th><th scope="col">Verified date</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" hidden>No plans match those filters. Reset to see all plans.</p>
+      <noscript><p>Enable JavaScript to use the comparison filters and download the current view.</p></noscript>
+    </div>
+    <p class="caption">Published prices can change by region and billing term. The lowest-priced plan may lack the resources your game requires.</p>
+  </section>
+  <section class="information" aria-labelledby="before">
+    <h2 id="before">Before you buy</h2>
+    <ol><li>List your game, the ports it uses, and whether each needs UDP or TCP. Ask the provider to verify those ports on the specific plan and in your chosen city.</li><li>Check whether mitigation is included, needs activation, or requires a filtered IP. Verify the full recurring price at checkout.</li><li>Ask what happens when mitigation is exceeded, including any temporary null route. Check cancellation and refund terms before migrating players.</li></ol>
+    <h2>Method and corrections</h2>
+    <p>Official plan and protection pages were reviewed on December 14, 2026. Figures describe what providers publish. No load or attack testing was performed. “Unknown (unverified)” marks a figure we could not verify, and “not stated” marks a policy absent from the sources reviewed.</p>
+    <p>Provider claims may refer to the whole network or to a single instance. Read that scope before comparing values. In decimal units, 1 Tbps equals 1,000 Gbps. Packets per second measure a different quantity.</p>
+    <p>To suggest a correction, include the provider, plan and an official source in a <a href="https://github.com/wyyq-ljy/vps-deals-promo-radar/issues">site issue</a>.</p>
+    <h2>FAQ</h2>
+    <details><summary>What makes a cheap DDoS protected VPS comparable?</summary><p>Compare the recurring total for the VPS and any required filtered IP. Read the billing commitment and renewal terms before using a promotional price.</p></details>
+    <details><summary>Does this cover my DDoS protected game server?</summary><p>Check the exact game, protocol and port with the host. A provider advertising game hosting may still apply different filtering in different locations.</p></details>
+    <details><summary>Does a higher Gbps figure mean my server gets more protection?</summary><p>Check whether the figure covers a specific instance or the entire network. Neither figure establishes which packets the provider will pass during an attack.</p></details>
+    <details><summary>What should I ask about blocked traffic?</summary><p>Ask which ports and protocols stay reachable during mitigation, and when the provider temporarily drops all traffic to an IP address.</p></details>
+    <details><summary>What does the CSV contain?</summary><p>It exports the same seven columns and rows currently shown on screen, including verification dates and official pricing URLs.</p></details>
+  </section>
+</main>
+</body>
+</html>

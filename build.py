@@ -269,6 +269,10 @@ def build():
                     if parsed.scheme != 'https' or not parsed.hostname:
                         raise ValueError('Invalid DDoS provider source URL')
                     sources.append(f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{title}</a>')
+                if plan[0] == 'DataPacket.net':
+                    referral = 'https://portal.datapacket.net/aff.php?aff=200'
+                    sources.append(f'<a data-datapacket-affiliate href="{e(referral)}" rel="nofollow sponsored">DataPacket affiliate link</a>')
+                    sources.append('<small>We may earn a commission if you buy through this link.</small>')
                 cell = '<br>'.join([e(checked), *sources])
             elif i in (1, 3):
                 primary, _, note = value.partition(' | ')

@@ -76,6 +76,7 @@ const labels = [
 const controls = Object.fromEntries(["price", "game", "mode", "sort"].map(key => [key, document.getElementById(key)]));
 const body = document.querySelector("#plans tbody");
 const exportButton = document.getElementById("export");
+const dataPacketAffiliate = body.querySelector("[data-datapacket-affiliate]");
 const modeLabel = plan => plan.mode === "add-on" ? "Paid add-on" : "Included";
 const priceText = plan => `${plan.currency} ${plan.price.toFixed(2)}/mo`;
 const byPrice = (a, b) => Number(a.currency !== "USD") - Number(b.currency !== "USD")
@@ -141,6 +142,11 @@ function render() {
       if (index === 6) {
         wrap.append(document.createElement("br"), externalLink("Official pricing", plan.pricing),
           document.createElement("br"), externalLink("Protection details", plan.details));
+        if (plan.name === "DataPacket.net" && dataPacketAffiliate) {
+          const disclosure = document.createElement("small");
+          disclosure.textContent = "We may earn a commission if you buy through this link.";
+          wrap.append(document.createElement("br"), dataPacketAffiliate.cloneNode(true), disclosure);
+        }
       }
       cell.append(wrap);
     });

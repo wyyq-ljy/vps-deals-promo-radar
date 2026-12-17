@@ -48,7 +48,9 @@ class TestVPSHostingGuide(unittest.TestCase):
         self.assertIn('https://wiki.buyvm.net/doku.php/ddos', parser.links)
         self.assertIn('https://portal.datapacket.net/store/vps-hosting', parser.links)
         self.assertNotIn('aff.php', markup)
-        self.assertIn('guide-answer', markup)
+        self.assertLess(markup.index('class="guide-answer"'), markup.index('class="affiliate-disclosure"'))
+        self.assertLess(markup.index('class="affiliate-disclosure"'), markup.index('href="/ddos-protected-vps/"'))
+        self.assertNotIn('<!-- affiliate disclosure -->', markup)
         self.assertTrue((build.OUT / 'vps-hosting-guide.css').is_file())
         topic = (build.OUT / 'ddos-protected-vps' / 'index.html').read_text('utf-8')
         self.assertIn(f'href="{GUIDE}"', topic)
@@ -57,4 +59,3 @@ class TestVPSHostingGuide(unittest.TestCase):
         locs = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         self.assertEqual(locs.count(CANONICAL), 1)
         self.assertEqual(locs.count('https://vps.madebyyong.com/ddos-protected-vps/'), 1)
-

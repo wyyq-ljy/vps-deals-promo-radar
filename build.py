@@ -3,6 +3,7 @@
 # ::BOUNDARY{never:invent canonical origin or price}
 """Build accessible SEO-oriented static landing/provider pages with stdlib."""
 import csv
+import hashlib
 import html
 import json
 import os
@@ -307,11 +308,16 @@ def build():
             target.write_bytes(asset.read_bytes())
     guide_route = 'vps-hosting-with-ddos-protection/'
     guide = (ROOT/'templates'/'vps-hosting-with-ddos-protection.html').read_text('utf-8')
+    guide_css = (ROOT/'templates'/'vps-hosting-guide.css').read_text('utf-8')
+    css_version = hashlib.sha256(guide_css.encode('utf-8')).hexdigest()[:12]
+    guide_css_asset = f'vps-hosting-guide.{css_version}.css'
     save(guide_route+'index.html', page(
         'VPS Hosting with DDoS Protection: What Is Covered? | Made by Yong',
         'Check whether VPS DDoS protection covers your actual public IP, protocol and port. Compare included protection, filtered IPs and game-specific limits.',
-        guide, guide_route, '/vps-hosting-guide.css'))
-    save('vps-hosting-guide.css', (ROOT/'templates'/'vps-hosting-guide.css').read_text('utf-8'))
+        guide, guide_route, '/'+guide_css_asset))
+    save(guide_css_asset, guide_css)
+    # Older HTML may still link to the route without a content fingerprint.
+    save('vps-hosting-guide.css', guide_css)
     routes=['','compare/',ddos_route,guide_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.

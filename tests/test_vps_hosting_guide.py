@@ -1,3 +1,4 @@
+import hashlib
 import unittest
 from html.parser import HTMLParser
 from xml.etree import ElementTree
@@ -51,7 +52,12 @@ class TestVPSHostingGuide(unittest.TestCase):
         self.assertLess(markup.index('class="guide-answer"'), markup.index('class="affiliate-disclosure"'))
         self.assertLess(markup.index('class="affiliate-disclosure"'), markup.index('href="/ddos-protected-vps/"'))
         self.assertNotIn('<!-- affiliate disclosure -->', markup)
-        self.assertTrue((build.OUT / 'vps-hosting-guide.css').is_file())
+        legacy_css = (build.OUT / 'vps-hosting-guide.css').read_bytes()
+        version = hashlib.sha256(legacy_css).hexdigest()[:12]
+        asset = f'vps-hosting-guide.{version}.css'
+        self.assertEqual((build.OUT / asset).read_bytes(), legacy_css)
+        self.assertIn(f'href="/{asset}"', markup)
+        self.assertNotIn('href="/vps-hosting-guide.css"', markup)
         topic = (build.OUT / 'ddos-protected-vps' / 'index.html').read_text('utf-8')
         self.assertIn(f'href="{GUIDE}"', topic)
         self.assertIn('<h1 id="title">DDoS Protected VPS</h1>', topic)

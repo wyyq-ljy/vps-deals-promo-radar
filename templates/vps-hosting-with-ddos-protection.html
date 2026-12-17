@@ -1,0 +1,47 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">VPS hosting with DDoS protection: what is actually covered?</h1>
+    <p class="guide-answer"><strong>Buy protection for the endpoint your users actually reach.</strong> Confirm the plan and location, the public IP, and the service protocol. Basic mitigation can cover a VPS IP without including a game-specific filter, and a web proxy does not protect a separate UDP endpoint.</p>
+    <p class="guide-meta">Provider documentation checked <time datetime="2026-12-17">December 17, 2026</time>. No paid trials or attack simulations.</p>
+    <p><a href="/ddos-protected-vps/">Compare documented VPS plans and prices</a></p>
+  </header>
+  <section aria-labelledby="same-label">
+    <h2 id="same-label">Three offers with the same label, three different answers</h2>
+    <div class="guide-grid">
+      <section aria-labelledby="ovh-baseline">
+        <h3 id="ovh-baseline">OVHcloud VPS: basic mitigation</h3>
+        <p>The provider says its VPS range has Anti-DDoS protection. Its <a href="https://docs.ovhcloud.com/en/guides/bare-metal-cloud/virtual-private-servers/vps-faq">VPS FAQ</a> separates that protection from Game DDoS Protection, which it reserves for Game Dedicated Servers. A VPS labeled suitable for gaming does not inherit that game firewall.</p>
+        <p class="guide-verdict"><strong>Read it as:</strong> network mitigation included; no Game Dedicated firewall on this product.</p>
+      </section>
+      <section aria-labelledby="buyvm-endpoint">
+        <h3 id="buyvm-endpoint">BuyVM: a separate protected IP</h3>
+        <p>BuyVM lists <a href="https://buyvm.net/ddos-protection/">filtered addresses at $3 per IP per month</a>, in addition to the VPS. Its <a href="https://wiki.buyvm.net/doku.php/ddos">firewall documentation</a> says filters only work on the protected IP, lists RakNet for Bedrock and Geyser, and says some filters require a support ticket.</p>
+        <p class="guide-verdict"><strong>Read it as:</strong> add the IP to the full price; confirm the requested filter on that IP before moving users.</p>
+      </section>
+      <section aria-labelledby="datapacket-plan">
+        <h3 id="datapacket-plan">DataPacket: included, profile not stated</h3>
+        <p>Its <a href="https://datapacket.net/vps-hosting/">VPS product page</a> lists always-on DDoS protection. The <a href="https://portal.datapacket.net/store/vps-hosting">monthly order page</a> shows $6.99 for the 1 GB plan and $13.99 for the 2 GB plan, and describes the latter for light game servers. The reviewed pages do not specify a RakNet profile for those plans.</p>
+        <p class="guide-verdict"><strong>Read it as:</strong> base protection advertised; verify the specific UDP profile instead of inferring it from the hosting category.</p>
+      </section>
+    </div>
+    <p class="guide-meta">Prices are standard advertised USD monthly amounts, not deals or test results. Confirm region, availability and taxes before paying.</p>
+  </section>
+  <section aria-labelledby="endpoint">
+    <h2 id="endpoint">Run a two-minute endpoint check</h2>
+    <p>Make a row for each public service before you compare hosts. The same VPS can pass the check for a website and still leave its game endpoint unverified.</p>
+    <dl class="guide-scenarios">
+      <div><dt>Scenario A: an HTTPS site</dt><dd>Check the hostname your visitors use and whether their HTTPS traffic actually passes through the web proxy or host mitigation. For a web proxy, verify from the provider documentation how the origin IP is protected if it can still be reached directly. Cloudflare’s <a href="https://developers.cloudflare.com/fundamentals/reference/network-ports/">default proxy port list</a> applies to HTTP and HTTPS, not to a generic UDP service on the same server.</dd></div>
+      <div><dt>Scenario B: Minecraft Bedrock or Geyser</dt><dd>Start with the actual address and UDP port players use, not the dashboard description. If the host documents a RakNet profile, confirm it is enabled on that address. If the server needs a separate protected IPv4, include it in the recurring total and direct player traffic to that IP. A documented example is evidence of product support, not a performance guarantee.</dd></div>
+    </dl>
+    <p><strong>A quick example:</strong> Your HTTPS status page can work through an HTTP proxy while Bedrock players connect directly to a different address. The site looking healthy tells you nothing about whether that second address is on a protected path.</p>
+    <p>Keep a note with <strong>plan / region / public endpoint / protocol and port / included or paid / filter status</strong>. Label each row <strong>documented</strong>, <strong>confirm with the host</strong>, or <strong>not included on this plan</strong>. Leave unknowns open instead of converting an advertised network capacity into a promise about your VPS.</p>
+    <p class="guide-question"><strong>What to ask the provider:</strong> “On this plan in this city, will traffic to my public IP on this protocol and port be mitigated? Is anything extra required, what does it cost per month, and what happens to legitimate traffic while mitigation is active?”</p>
+  </section>
+  <section aria-labelledby="more-answers">
+    <h2 id="more-answers">Two checks before you buy</h2>
+    <details><summary>Is the protected IP price the full VPS price?</summary><p>No. For a paid IP add-on, add it to the same term for the underlying VPS and any required protection tier. Do not compare an annual teaser with someone else’s monthly total.</p></details>
+    <details><summary>Is “always-on” enough to choose a plan?</summary><p>It describes when mitigation runs, not what the policy understands. Confirm the scope and whether the documented filter covers your protocol on the address your users reach.</p></details>
+    <p><a href="/ddos-protected-vps/">Open the VPS comparison and its official pricing sources</a></p>
+  </section>
+</article>

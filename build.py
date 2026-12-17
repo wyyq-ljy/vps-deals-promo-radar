@@ -41,12 +41,14 @@ def build():
     name = site.get('brand') or 'VPS Deals'
     labels = site.get('niche') or 'VPS hosting'
     providers = {p['name']:p for p in data.get('providers', [])}
-    def page(title, desc, body, path=''):
+    def page(title, desc, body, path='', stylesheet=None):
         if path not in LEGAL_PAGES:
             # Place the disclosure before any pricing or outbound CTA.
             body = disclosure(any(p.get('affiliate_url') for p in configured)) + body
         canonical = f'{base}/{path}' if host_ok else ''
         meta = f'<link rel="canonical" href="{e(canonical)}">' if host_ok else '<meta name="robots" content="noindex,follow">'
+        if stylesheet:
+            meta += f'<link rel="stylesheet" href="{e(stylesheet)}">'
         social = ''
         if host_ok:
             meta += f'<meta property="og:url" content="{e(canonical)}">'
@@ -301,7 +303,14 @@ def build():
             target = OUT/ddos_route/filename
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(asset.read_bytes())
-    routes=['','compare/',ddos_route]+item_list+pricing_routes+deal_routes
+    guide_route = 'vps-hosting-with-ddos-protection/'
+    guide = (ROOT/'templates'/'vps-hosting-with-ddos-protection.html').read_text('utf-8')
+    save(guide_route+'index.html', page(
+        'VPS Hosting with DDoS Protection: What Is Covered? | Made by Yong',
+        'Check whether VPS DDoS protection covers your actual public IP, protocol and port. Compare included protection, filtered IPs and game-specific limits.',
+        guide, guide_route, '/vps-hosting-guide.css'))
+    save('vps-hosting-guide.css', (ROOT/'templates'/'vps-hosting-guide.css').read_text('utf-8'))
+    routes=['','compare/',ddos_route,guide_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

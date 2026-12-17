@@ -1,0 +1,60 @@
+import unittest
+from html.parser import HTMLParser
+from xml.etree import ElementTree
+import build
+
+GUIDE = '/vps-hosting-with-ddos-protection/'
+CANONICAL = 'https://vps.madebyyong.com' + GUIDE
+
+
+class GuideHTML(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.h1 = 0
+        self.canonicals = []
+        self.links = set()
+        self.images_missing_alts = []
+        self.title = False
+        self.description = None
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag == 'h1':
+            self.h1 += 1
+        if tag == 'title':
+            self.title = True
+        if tag == 'link' and a.get('rel') == 'canonical':
+            self.canonicals.append(a.get('href'))
+        if tag == 'meta' and a.get('name') == 'description':
+            self.description = a.get('content')
+        if tag == 'a':
+            self.links.add(a.get('href'))
+        if tag == 'img' and 'alt' not in a:
+            self.images_missing_alts.append(a.get('src'))
+
+
+class TestVPSHostingGuide(unittest.TestCase):
+    def test_guide_is_indexable_and_separate_from_the_comparison(self):
+        build.build()
+        page = build.OUT / GUIDE.strip('/') / 'index.html'
+        markup = page.read_text('utf-8')
+        parser = GuideHTML()
+        parser.feed(markup)
+        self.assertEqual(parser.h1, 1)
+        self.assertEqual(parser.canonicals, [CANONICAL])
+        self.assertTrue(parser.title and parser.description)
+        self.assertEqual(parser.images_missing_alts, [])
+        self.assertIn('/ddos-protected-vps/', parser.links)
+        self.assertIn('https://wiki.buyvm.net/doku.php/ddos', parser.links)
+        self.assertIn('https://portal.datapacket.net/store/vps-hosting', parser.links)
+        self.assertNotIn('aff.php', markup)
+        self.assertIn('guide-answer', markup)
+        self.assertTrue((build.OUT / 'vps-hosting-guide.css').is_file())
+        topic = (build.OUT / 'ddos-protected-vps' / 'index.html').read_text('utf-8')
+        self.assertIn(f'href="{GUIDE}"', topic)
+        self.assertIn('<h1 id="title">DDoS Protected VPS</h1>', topic)
+        sitemap = ElementTree.parse(build.OUT / 'sitemap.xml')
+        locs = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(locs.count(CANONICAL), 1)
+        self.assertEqual(locs.count('https://vps.madebyyong.com/ddos-protected-vps/'), 1)
+

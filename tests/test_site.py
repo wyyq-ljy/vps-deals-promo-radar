@@ -94,7 +94,10 @@ class TestDeals(unittest.TestCase):
         offers=valid_offers(actual['offers'],load_config()[1])
         site_builder.build()
         xml=(site_builder.OUT/'sitemap.xml').read_text(encoding='utf-8')
-        self.assertEqual(xml.count('<loc>'),3+sum('/providers/' in x for x in xml.split('<loc>'))+sum('-pricing/' in x for x in xml.split('<loc>'))+len(offers)+int(bool(actual.get('dedicated_prices'))))
+        fixed_routes = ('/', '/compare/', '/ddos-protected-vps/', '/vps-hosting-with-ddos-protection/')
+        for route in fixed_routes:
+            self.assertIn(f'<loc>https://vps.madebyyong.com{route}</loc>', xml)
+        self.assertEqual(xml.count('<loc>'),len(fixed_routes)+sum('/providers/' in x for x in xml.split('<loc>'))+sum('-pricing/' in x for x in xml.split('<loc>'))+len(offers)+int(bool(actual.get('dedicated_prices'))))
         self.assertEqual(xml.count('/deals/'),len(offers))
         self.assertNotIn('/deals/hetzner-cpx22-hel1/', xml)
         self.assertNotIn('/deals/digitalocean-basic-',xml)

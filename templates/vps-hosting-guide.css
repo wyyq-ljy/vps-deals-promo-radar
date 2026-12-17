@@ -20,3 +20,5 @@
 .hosting-guide details{border-top:1px solid #ded7cd;padding:.5rem 0}
 .hosting-guide summary{font-weight:700;line-height:1.4;min-height:32px;padding:.3rem 0;cursor:pointer}
 @media(max-width:700px){.hosting-guide .guide-grid{grid-template-columns:1fr}.hosting-guide h1{margin-top:.15rem}.hosting-guide>section{margin:1.65rem 0}}
+/* This stylesheet is loaded only by the endpoint-coverage guide. */
+footer.wrap>p{color:#435062}

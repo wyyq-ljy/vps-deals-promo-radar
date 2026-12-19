@@ -65,3 +65,24 @@ class TestVPSHostingGuide(unittest.TestCase):
         locs = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         self.assertEqual(locs.count(CANONICAL), 1)
         self.assertEqual(locs.count('https://vps.madebyyong.com/ddos-protected-vps/'), 1)
+
+
+    def test_outage_guide_has_distinct_canonical_and_links(self):
+        build.build()
+        route = '/vps-server-ddos-protection/'
+        canonical = 'https://vps.madebyyong.com' + route
+        markup = (build.OUT / route.strip('/') / 'index.html').read_text('utf-8')
+        parser = GuideHTML()
+        parser.feed(markup)
+        self.assertEqual(parser.h1, 1)
+        self.assertEqual(parser.canonicals, [canonical])
+        self.assertTrue(parser.title and parser.description)
+        self.assertIn(GUIDE, parser.links)
+        self.assertIn('https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/', parser.links)
+        self.assertIn('Example, not a benchmark:', markup)
+        self.assertNotIn('aff.php', markup)
+        for source in (GUIDE, '/ddos-protected-vps/'):
+            self.assertIn(f'href="{route}"', (build.OUT / source.strip('/') / 'index.html').read_text('utf-8'))
+        sitemap = ElementTree.parse(build.OUT / 'sitemap.xml')
+        locs = [node.text for node in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(locs.count(canonical), 1)

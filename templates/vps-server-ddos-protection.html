@@ -1,0 +1,33 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+<header class="guide-intro">
+<p class="guide-kicker">Independent hosting field guide</p>
+<h1 id="guide-title">VPS server DDoS protection: what to check when a service stops responding</h1>
+<p class="guide-answer"><strong>Start with three observations for the same time window: the website, any separately exposed service you own, and your host’s mitigation panel for the affected public IP.</strong> A working website does not clear the game server on the same VPS. A quiet CPU chart does not tell you what the provider stopped before it reached the machine. If your host reports no event, write down “no event shown,” not “no DDoS.”</p>
+<!-- affiliate disclosure -->
+<p class="guide-meta">Provider documentation reviewed <time datetime="2026-12-20">December 20, 2026</time>. No attack simulations or paid trials.</p>
+</header>
+<section>
+<h2>1. Separate the website from the service users actually need</h2>
+<p>Write one line per public entry point you operate. For a normal website, use the page or read-only health endpoint your users depend on, not just a static homepage that might be served from cache. For a game server or another non-web service, record whether its normal client can connect. Note UTC, what worked, and the exact error message where available. One ordinary check is enough for an initial record; don't generate traffic to demonstrate an incident.</p>
+<p>A web proxy and a direct service are different paths. Cloudflare documents that its normal DNS proxy has ports and protocol limits and points to its separate Spectrum product for TCP or UDP applications. Seeing a Cloudflare-proxied website load is not confirmation that the direct service is proxied or that the VPS itself is healthy. If you can see that an existing service has its own protection configured, record it as a separate path. Do not disable the web proxy or publish a private origin address to troubleshoot. <a href="https://developers.cloudflare.com/dns/proxy-status/limitations/#ports-and-protocols">Cloudflare DNS proxy limitations</a></p>
+</section>
+<section>
+<h2>2. Save the useful evidence while it is available</h2>
+<p>Check your hosting control panel for a network incident and your own VM graphs or console for a local application failure. Compare the <strong>same public IP and time range</strong>. An existing monitoring screenshot or short UTC window is enough. No need to change plans, adjust filtering, or restart the VPS just to gather the initial evidence.</p>
+<p>OVHcloud provides one concrete example: for an eligible service with a dedicated public IP, including a VPS, the Anti-DDoS dashboard lists detection times and destination IPs. Its Traffic tab distinguishes delivered traffic from traffic dropped during a detected mitigation event. OVHcloud says the chart is empty outside such events and there are cases its dashboard does not show. That is why a blank provider chart is an incomplete observation, not a network all-clear. Use your own provider's definitions, not OVHcloud's interface as a promise for every plan. <a href="https://docs.ovhcloud.com/en/guides/bare-metal-cloud/dedicated-servers/network-security-dashboard#anti-ddos-dashboard-profiling-and-traffic">OVHcloud dashboard</a></p>
+</section>
+<section>
+<h2>3. Decide which evidence to act on first</h2>
+<div class="guide-table-wrap" role="region" aria-label="Incident evidence comparison" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">What you observed</th><th scope="col">Useful next step</th><th scope="col">What it does <strong>not</strong> prove</th></tr></thead><tbody>
+<tr><th scope="row">Website responds; the separate service times out</th><td>Check the service's normal client, existing service log, and provider's record for that public IP and UTC interval.</td><td>The VPS is fine just because the website works.</td></tr>
+<tr><th scope="row">The proxied site reports Cloudflare 522</th><td>Record the code and time; check whether your origin service was up and ask the host about its network if needed.</td><td>A DDoS caused it. Cloudflare defines 522 as a timeout contacting the origin, with multiple possible causes. <a href="https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-522/">Cloudflare 522</a></td></tr>
+<tr><th scope="row">Provider shows mitigation for the matching public IP while users report errors</th><td>Save the event window or ID and ask support what was delivered and what was filtered. Match the event to the affected service.</td><td>Every failure was caused by that event or the chosen plan is unsuitable.</td></tr>
+<tr><th scope="row">Provider shows no event, but failures persist</th><td>Record the missing evidence. Check app errors and VM health and ask the host whether it can see a network event for that interval.</td><td>Absence of network trouble.</td></tr>
+</tbody></table></div>
+<p class="guide-question"><strong>Example, not a benchmark:</strong> At 10:00 UTC, your storefront opens, the game client fails, and the provider’s record is empty for the relevant IP. Send support an exact symptom and period instead of “the VPS got DDoSed.” A clear report could say: “10:00–10:12 UTC. Website usable; game server timed out from normal clients. The VPS console was responsive. I found no mitigation event for that window. Can you confirm whether there was a routing incident or any protection event for my affected service?” Add the affected public IP or service ID only inside your provider's private support ticket; keep credentials and customer data out.</p>
+</section>
+<section>
+<h2>What to pay for only after you know the gap</h2>
+<p>If your existing plan confirms coverage for the affected service and support can account for the incident, first fix the cause you actually found. If your host cannot confirm protection for the service, or cannot supply the incident evidence you need, compare replacement hosts by coverage and visibility for that service, not by the biggest number on the sales page. For purchasing, see <a href="/vps-hosting-with-ddos-protection/">what a DDoS-protected VPS actually covers</a>. This guide documents a non-disruptive triage workflow; it is not a provider ranking or a test of attack capacity.</p>
+</section>
+</article>

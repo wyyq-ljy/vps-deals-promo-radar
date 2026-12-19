@@ -315,10 +315,16 @@ def build():
         'VPS Hosting with DDoS Protection: What Is Covered? | Made by Yong',
         'Check whether VPS DDoS protection covers your actual public IP, protocol and port. Compare included protection, filtered IPs and game-specific limits.',
         guide, guide_route, '/'+guide_css_asset))
+    triage_route = 'vps-server-ddos-protection/'
+    triage = (ROOT/'templates'/'vps-server-ddos-protection.html').read_text('utf-8')
+    save(triage_route+'index.html', page(
+        'VPS Server DDoS Protection: Outage Triage | Made by Yong',
+        'Use website, direct-service and provider signals to triage an existing VPS outage before paying for DDoS protection or changing hosts.',
+        triage, triage_route, '/'+guide_css_asset))
     save(guide_css_asset, guide_css)
     # Older HTML may still link to the route without a content fingerprint.
     save('vps-hosting-guide.css', guide_css)
-    routes=['','compare/',ddos_route,guide_route]+item_list+pricing_routes+deal_routes
+    routes=['','compare/',ddos_route,guide_route,triage_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

@@ -20,5 +20,13 @@
 .hosting-guide details{border-top:1px solid #ded7cd;padding:.5rem 0}
 .hosting-guide summary{font-weight:700;line-height:1.4;min-height:32px;padding:.3rem 0;cursor:pointer}
 @media(max-width:700px){.hosting-guide .guide-grid{grid-template-columns:1fr}.hosting-guide h1{margin-top:.15rem}.hosting-guide>section{margin:1.65rem 0}}
-/* This stylesheet is loaded only by the endpoint-coverage guide. */
+/* This stylesheet is loaded only by the hosting guides. */
 footer.wrap>p{color:#435062}
+
+
+.hosting-guide .guide-table-wrap{overflow-x:auto;border:1px solid #ded7cd;border-radius:.55rem}
+.hosting-guide .guide-table{width:100%;min-width:640px;border-collapse:collapse;text-align:left;background:#fff}
+.hosting-guide .guide-table th,.hosting-guide .guide-table td{padding:.75rem;vertical-align:top;border-bottom:1px solid #ded7cd;overflow-wrap:anywhere}
+.hosting-guide .guide-table thead th{background:#fff1dc}
+.hosting-guide .guide-table tbody th{width:30%;font-weight:700}
+.hosting-guide .guide-table tbody tr:last-child>*{border-bottom:0}

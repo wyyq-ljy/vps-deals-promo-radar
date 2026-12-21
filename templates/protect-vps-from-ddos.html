@@ -1,0 +1,37 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">Protect a VPS from DDoS: verify the origin entrance</h1>
+    <p class="guide-answer"><strong>Put public web traffic behind a DDoS-protecting proxy, then make sure your VPS accepts web requests only through that intended path.</strong> Keep upstream network mitigation for exposed IPs and preserve a safe admin route.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official documentation reviewed <time datetime="2026-12-21">December 21, 2026</time>. This is a deployment acceptance checklist, not an attack test.</p>
+  </header>
+  <section>
+    <h2>Choose one entrance for your web application</h2>
+    <p>A proxied DNS record is a routing choice, not proof that your old public listener has closed. If you keep a public HTTPS origin, configure the origin to authenticate the proxy and restrict network access to the intended sources. If you have no reason to accept public connections directly, an outbound tunnel is another option.</p>
+    <dl class="guide-scenarios">
+      <div><dt>Public HTTPS origin + authenticated proxy</dt><dd>Visitor → protective edge → authenticated HTTPS origin. The VPS must enforce client certificate validation, not merely enable a setting in the edge dashboard. Cloudflare's shared Authenticated Origin Pulls certificate identifies its network, not your individual zone. A dedicated zone or hostname certificate requires appropriate trust restrictions at the origin. See <a href="https://developers.cloudflare.com/ssl/origin-configuration/authenticated-origin-pull/">Cloudflare's authentication requirements</a>.</dd></div>
+      <div><dt>Outbound tunnel + private web listener</dt><dd>Visitor → protective edge → established outbound tunnel → web app. The connector initiates the tunnel from the VPS; the web app does not need a public inbound listener for that route. Authenticated Origin Pulls does not apply to this tunnel path. See <a href="https://developers.cloudflare.com/fundamentals/security/protect-your-origin-server/">Cloudflare's origin protection options</a>.</dd></div>
+    </dl>
+    <p>Neither approach guarantees the health of every public service on the VM. A host-level firewall cannot give back upstream link capacity already consumed by unwanted traffic. Ask the hosting provider what network-layer coverage applies to any remaining public IP.</p>
+  </section>
+  <section>
+    <h2>Make a four-row acceptance record before closing anything</h2>
+    <p>Use an ordinary maintenance window on an application you own. Save the current firewall rules and connector configuration, and first verify that the provider's recovery console or another authorized administration path works. Record the planned entrance, expected result, observed result and UTC time for each row. Never put origin addresses or credentials in a public report.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Origin entrance acceptance checklist" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Check</th><th scope="col">Expected evidence</th><th scope="col">If it differs</th></tr></thead><tbody>
+      <tr><th scope="row">Public website</th><td>An ordinary request to a read-only, origin-backed page succeeds through your approved hostname; your origin records the intended request.</td><td>A cached homepage alone is inconclusive. Preserve the original working configuration until the origin-backed request works.</td></tr>
+      <tr><th scope="row">Public web listener</th><td>For a public authenticated origin, the server configuration and logs show unauthorized clients are rejected; for a tunnel-only app, the public web listener is absent or inbound web traffic is blocked.</td><td>Keep the acceptance row open if you only have a dashboard toggle or a DNS change. Review both IPv4 and IPv6 rules where used.</td></tr>
+      <tr><th scope="row">Administration</th><td>An approved management session or recovery console still works after the change.</td><td>Restore the last working rules via the recovery path before proceeding. Do not reopen all public application ports as a workaround.</td></tr>
+      <tr><th scope="row">Other services</th><td>Every intentionally exposed non-web service has its own documented access path and upstream protection scope, or is marked unverified.</td><td>Do not count a healthy website as evidence that a separate game, mail or VPN service has equivalent protection.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Worked example (illustrative, not a measured test):</strong> A shop changes from a public HTTPS listener to a tunnel. A real product page works through the tunnel, but the owner never removed the old inbound listener. Mark the website row as observed and the entrance row as incomplete. After closing public web access, confirm the shop and the recovery console still work. Only then record the web entrance change as accepted; leave upstream DDoS capacity untested.</p>
+    <p>Repeat the same four rows after a DNS change, an IPv6 rollout or a firewall restore. Keep the record beside your deployment notes so that a future maintainer knows which openings are intentional. A failed or missing observation is a reason to fix or investigate, not to label the whole VPS protected.</p>
+  </section>
+  <section>
+    <h2>Three questions that separate routing from protection</h2>
+    <details><summary>Is an origin TLS certificate enough?</summary><p>No. A server certificate establishes the server's identity; it does not by itself identify clients allowed to reach it. If you retain public HTTPS, enforce the appropriate client authentication at the origin.</p></details>
+    <details><summary>Does a tunnel eliminate the need for provider DDoS protection?</summary><p>No. It changes the web application's entrance. A separately reachable public IP or different service can still need mitigation upstream.</p></details>
+    <details><summary>Does this checklist measure attack resistance?</summary><p>No. It verifies a proposed access policy through normal operations, configuration and logs. It does not measure the amount of malicious traffic a host can absorb.</p></details>
+    <p>Buying a VPS? Read <a href="/vps-hosting-with-ddos-protection/">what coverage means for your endpoint</a>. Already experiencing an outage? Use the <a href="/vps-server-ddos-protection/">incident evidence checklist</a>. See the <a href="/ddos-protected-vps/">provider comparison</a> for documented plan details.</p>
+  </section>
+</article>

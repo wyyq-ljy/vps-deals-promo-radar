@@ -321,10 +321,16 @@ def build():
         'VPS Server DDoS Protection: Outage Triage | Made by Yong',
         'Use website, direct-service and provider signals to triage an existing VPS outage before paying for DDoS protection or changing hosts.',
         triage, triage_route, '/'+guide_css_asset))
+    origin_route = 'protect-vps-from-ddos/'
+    origin_guide = (ROOT/'templates'/'protect-vps-from-ddos.html').read_text('utf-8')
+    save(origin_route+'index.html', page(
+        'Protect VPS from DDoS: Verify the Origin Entrance | Made by Yong',
+        'Verify your VPS web entrance after deploying a protective proxy or tunnel. Use a four-row acceptance checklist without attack simulations.',
+        origin_guide, origin_route, '/'+guide_css_asset))
     save(guide_css_asset, guide_css)
     # Older HTML may still link to the route without a content fingerprint.
     save('vps-hosting-guide.css', guide_css)
-    routes=['','compare/',ddos_route,guide_route,triage_route]+item_list+pricing_routes+deal_routes
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

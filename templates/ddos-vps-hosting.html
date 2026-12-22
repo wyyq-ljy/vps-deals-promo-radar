@@ -1,0 +1,39 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">DDoS VPS hosting: check the null-route policy</h1>
+    <p class="guide-answer"><strong>Choose a host that documents what happens when filtering is no longer sufficient.</strong> A VPS can keep running while its public IP is unreachable. Before ordering, compare how traffic is blocked, how access is restored, and whether that interruption fits your service.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official hosting policies reviewed <time datetime="2026-12-22">December 22, 2026</time>. No paid trials, attack simulations or measured availability claims.</p>
+  </header>
+  <section>
+    <h2>Filtering and null-routing are not the same outcome</h2>
+    <p>With filtering, the provider attempts to discard malicious traffic while forwarding valid traffic. With a null route, traffic destined for the affected address is discarded upstream, including legitimate requests. That protects the shared network, but users of that address can lose access even when the virtual machine is healthy.</p>
+    <p>These three first-party documents illustrate different ways hosts communicate their policies. They are not a ranking, and none establishes how long a particular customer will be offline.</p>
+    <dl class="guide-scenarios">
+      <div><dt>Liquid Web: escalation options</dt><dd>The <a href="https://www.liquidweb.com/vps-hosting/ddos-protected/">VPS product FAQ</a> describes contacting customers when mitigation exceeds their plan and lists a higher protection tier or null-routing as options if the event continues. Ask for the restoration procedure and whether an upgrade is optional or necessary for your circumstances.</dd></div>
+      <div><dt>Hostinger: distinct event types</dt><dd>Its <a href="https://www.hostinger.com/support/what-are-anti-ddos-events-in-hostinger-vps/">VPS event guide</a> differentiates traffic filtering from a temporary block of the affected IP. The dashboard records timing and status. The reviewed guide does not specify a maximum null-route duration; confirm any restoration expectations separately.</dd></div>
+      <div><dt>VPSDime: a stated review interval</dt><dd>The <a href="https://vpsdime.com/knowledgebase/acceptable-use/ddos-policy">DDoS policy</a> specifies six-hour reviews of a blocked address and removal when the event has ended. A continuing event can extend the interruption. The review interval is not a six-hour recovery guarantee.</dd></div>
+    </dl>
+    <p>These are published policies, not evidence of relative mitigation strength, latency, actual support response or uptime.</p>
+  </section>
+  <section>
+    <h2>Build an interruption budget before buying</h2>
+    <p>Decide with the people who rely on your service how much unavailability they can accept. Record this as your own business requirement, separate from any provider claim. Use the following purchase worksheet after checking the plan's IP and protocol coverage.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Interruption policy purchase worksheet" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Decision</th><th scope="col">Evidence to save</th><th scope="col">If still unknown</th></tr></thead><tbody>
+      <tr><th scope="row">What becomes unreachable?</th><td>Policy explaining whether the affected address is blocked and whether the VM continues running.</td><td>Do not assume other addresses, rescue access or services remain available. Ask about your exact configuration.</td></tr>
+      <tr><th scope="row">When is access reconsidered?</th><td>Written restoration procedure, review interval if published, and any conditions for removing the block.</td><td>Mark duration as unknown; don't replace it with a network uptime claim.</td></tr>
+      <tr><th scope="row">Who makes the decision?</th><td>Support contact, incident escalation path and whether a different protection tier or product is offered.</td><td>Ask about the policy before committing to a long billing term.</td></tr>
+      <tr><th scope="row">How will you serve users?</th><td>Your own acceptable outage window, independent status page and recovery plan for essential functions.</td><td>Do not rely on a single protected address for a service that cannot tolerate its loss. Review redundancy requirements before migration.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Illustrative buying decision, not a measured test:</strong> A hobby forum owner can accept an evening of downtime, but a customer-facing booking service cannot. The same published review interval may be acceptable to the first owner and insufficient for the second. The booking service needs a recovery path that does not depend entirely on the affected address; a second VM alone is not proof of independent network availability. Record whether the policy meets your own requirement or is unresolved, rather than awarding both services the same protection score.</p>
+    <p>Save the policy link, the date and any written clarification with the order details. Recheck it when you change plans or regions. If support cannot confirm a restoration condition, the comparison remains incomplete. A more expensive plan is not automatically a solution to that uncertainty.</p>
+  </section>
+  <section>
+    <h2>Questions to resolve before ordering</h2>
+    <details><summary>Does null-routing mean my VPS was shut down?</summary><p>Not necessarily. The public address may be unreachable while the server continues to run. Confirm the host's policy and your available management path.</p></details>
+    <details><summary>Does a fixed review interval guarantee a recovery deadline?</summary><p>No. A review is a decision point. An ongoing event or other policy condition can prevent restoration.</p></details>
+    <details><summary>Is a network uptime percentage enough?</summary><p>No. Check what the applicable terms measure, their exclusions and the remedies. Compare that with the interruption your own application can tolerate.</p></details>
+    <p>For endpoint selection, use the <a href="/vps-hosting-with-ddos-protection/">coverage checklist</a>. For an actual incident, see the <a href="/vps-server-ddos-protection/">outage triage guide</a>. For documented plan details, return to the <a href="/ddos-protected-vps/">DDoS protected VPS comparison</a>.</p>
+  </section>
+</article>

@@ -333,10 +333,16 @@ def build():
         'DDoS VPS Hosting: Check the Null-Route Policy | Made by Yong',
         'Compare filtering, null-routing and restoration policies before buying DDoS VPS hosting. Use an interruption budget and a four-row purchase worksheet.',
         policy_guide, policy_route, '/'+guide_css_asset))
+    migration_route = 'ddos-vps-servers/'
+    migration_guide = (ROOT/'templates'/'ddos-vps-servers.html').read_text('utf-8')
+    save(migration_route+'index.html', page(
+        'DDoS VPS Servers: Verify Protection Before Migration | Made by Yong',
+        'Check destination VPS protection before migrating. Compare documented location, instance activation and resource coverage using a cutover record.',
+        migration_guide, migration_route, '/'+guide_css_asset))
     save(guide_css_asset, guide_css)
     # Older HTML may still link to the route without a content fingerprint.
     save('vps-hosting-guide.css', guide_css)
-    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route]+item_list+pricing_routes+deal_routes
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

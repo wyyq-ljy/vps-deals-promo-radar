@@ -1,0 +1,38 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">DDoS VPS servers: verify protection before a migration</h1>
+    <p class="guide-answer"><strong>A protected source VPS does not prove that its replacement is protected.</strong> Check the destination product, location and activation state before directing users to a newly provisioned server. Keep the original service available until you have verified the replacement and can roll back.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official product documentation reviewed <time datetime="2026-12-23">December 23, 2026</time>. This guide describes a verification process, not a live migration or mitigation benchmark.</p>
+  </header>
+  <section>
+    <h2>Three different protection models you may encounter</h2>
+    <p>Moving an application and copying its settings are different from transferring the hosting provider's network protection. These documented product distinctions show why the destination needs its own verification.</p>
+    <dl class="guide-scenarios">
+      <div><dt>OVHcloud: location can change the product's protection</dt><dd>The <a href="https://docs.ovhcloud.com/en/guides/bare-metal-cloud/virtual-private-servers/vps-faq">current VPS FAQ</a> distinguishes its regular data-centre VPS from Local Zone VPS, for which Anti-DDoS is excluded. A transfer between the two requires a replacement order and data migration rather than a direct service move. Do not assume a nearer location retains the original service's protection.</dd></div>
+      <div><dt>Vultr: an instance-level setting</dt><dd>The <a href="https://docs.vultr.com/products/compute/instances/cloud-compute/features/ddos-protection">Cloud Compute activation guide</a> describes enabling protection on a selected instance and checking its state afterwards. A rebuilt application on a different instance needs its own evidence of activation. The documentation does not establish that copying a server image transfers the protection setting.</dd></div>
+      <div><dt>DigitalOcean: coverage tied to resource type</dt><dd>The <a href="https://docs.digitalocean.com/platform/ddos-protection/">platform protection documentation</a> identifies Droplets and other eligible resources as automatically covered upon creation, but excludes application-layer mitigation from this service. Moving a workload to an eligible new Droplet does not automatically recreate any separate web-layer controls that the application used.</dd></div>
+    </dl>
+    <p>These distinctions describe published service scope only. They do not compare the providers' attack capacity, latency or actual availability.</p>
+  </section>
+  <section>
+    <h2>Keep a destination protection record beside your migration plan</h2>
+    <p>Fill in this record while the old server is still in service. Use the replacement's actual instance identifier and the selected region, not a screenshot from the source VPS. A blank cell is unresolved, not a pass.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Destination protection migration record" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Gate</th><th scope="col">Record before cutover</th><th scope="col">If not confirmed</th></tr></thead><tbody>
+      <tr><th scope="row">Destination eligibility</th><td>Chosen product and location, dated official scope or written support confirmation for the replacement.</td><td>Keep the current production route. Select a covered destination or document an alternative protection design.</td></tr>
+      <tr><th scope="row">Protection state</th><td>New instance ID, applicable protection setting or documented automatic inclusion; note when the evidence was collected.</td><td>Finish required activation and ask the host about uncertain coverage. An OS backup is not activation evidence.</td></tr>
+      <tr><th scope="row">Service dependencies</th><td>Record which public services use each protection layer, including any existing web gateway separate from the VM.</td><td>Restore the relevant configuration and confirm it through ordinary authorized service checks.</td></tr>
+      <tr><th scope="row">Cutover and rollback</th><td>Owner, planned maintenance window, normal service checks, backup and an agreed rollback decision.</td><td>Postpone cancellation of the old service. Do not declare resilience verified merely because the new homepage loads.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Illustrative migration decision:</strong> A small game community wants to move closer to its players. Its current plan includes network mitigation, and the replacement advertises similar CPU and memory. If the official destination policy excludes protection, the two servers do not meet the same requirement. The operator can compare another protected location or investigate a separately documented protection service before the move. No latency improvement or outage duration is assumed in this example.</p>
+    <p>Archive the record after a successful planned cutover and revisit it when you replace the instance, switch regions or change service type. If legitimate users report issues, retain your previous configuration and use the agreed rollback procedure. Avoid treating ordinary connectivity checks as simulated attacks or evidence of mitigation effectiveness.</p>
+  </section>
+  <section>
+    <h2>Migration questions</h2>
+    <details><summary>Can a server snapshot prove DDoS protection transferred?</summary><p>No. A snapshot alone establishes neither the destination's provider-level policy nor its activation. Save evidence for the new resource.</p></details>
+    <details><summary>Does picking a nearer region mean better protection?</summary><p>Not necessarily. Location, resource type and protection scope are separate choices. Verify the destination before moving publicly reachable services.</p></details>
+    <details><summary>Should I cancel the old VPS after the new site opens?</summary><p>Not on that observation alone. Complete the destination record, normal service checks and rollback plan first, subject to your own operational and billing requirements.</p></details>
+    <p>For a new purchase, see the <a href="/vps-hosting-with-ddos-protection/">endpoint coverage checklist</a>; for policy interruptions, read the <a href="/ddos-vps-hosting/">null-route guide</a>. Return to the <a href="/ddos-protected-vps/">DDoS protected VPS comparison</a> for published plan details and pricing sources.</p>
+  </section>
+</article>

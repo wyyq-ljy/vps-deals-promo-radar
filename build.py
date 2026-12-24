@@ -342,7 +342,14 @@ def build():
     save(guide_css_asset, guide_css)
     # Older HTML may still link to the route without a content fingerprint.
     save('vps-hosting-guide.css', guide_css)
-    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route]+item_list+pricing_routes+deal_routes
+    reporting_route = 'best-ddos-protected-vps/'
+    reporting_guide = (ROOT/'templates'/'best-ddos-protected-vps.html').read_text('utf-8')
+    save(reporting_route+'index.html', page(
+        'Best DDoS Protected VPS: Check Event Records | Made by Yong',
+        'Ask which DDoS event records a VPS host provides, how to match them to your public IP, and how long you can retrieve them.',
+        reporting_guide, reporting_route, '/'+guide_css_asset))
+
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

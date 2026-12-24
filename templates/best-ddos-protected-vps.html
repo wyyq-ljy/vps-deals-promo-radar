@@ -1,0 +1,33 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">Best DDoS protected VPS: ask for an event record</h1>
+    <p class="guide-answer">If you need to explain outages to customers, shortlist a DDoS-protected VPS whose provider can show a timestamped mitigation record for the public IP you will use. Ask who can retrieve that record, how long it remains available, and which events it leaves out.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official documentation reviewed <time datetime="2026-12-24">December 24, 2026</time>. This is a buying guide based on published documentation.</p>
+  </header>
+  <section>
+    <h2>Check what the provider actually documents</h2>
+    <p><a href="https://docs.ovhcloud.com/en/guides/bare-metal-cloud/dedicated-servers/network-security-dashboard">OVHcloud's dashboard guide</a> includes eligible VPS services with a dedicated public IP in its requirements. It documents a per-IP event log with detection time, mitigation end time and traffic categories. The event list is retained for one year and associated traffic data for 60 days. Some interventions inside the provider's own network do not appear in that dashboard. Confirm eligibility for your exact product and IP before relying on the log.</p>
+    <p><a href="https://docs.digitalocean.com/platform/ddos-protection/">DigitalOcean's protection documentation</a> lists Droplets among the resources that automatically receive network DDoS protection. The scope statement does not specify customer access to a per-IP mitigation record or its retention. If those fields matter to you, ask support what the customer can retrieve for the specific resource.</p>
+    <p><a href="https://docs.vultr.com/products/compute/instances/cloud-compute/features/ddos-protection">Vultr's Cloud Compute guide</a> explains how to enable protection and verify the instance setting. That setting tells you the protection status. Ask separately for a redacted sample incident record or a written description of what support can supply after an event.</p>
+  </section>
+  <section>
+    <h2>Use the same evidence request with each shortlisted host</h2>
+    <p>Write down the plan, region and address type you intend to buy before speaking to the provider. If your service uses more than one public address, ask which address is referenced in the event record. Compare the answers against the documentation for that exact plan.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Buying checklist for DDoS event records" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Check</th><th scope="col">What to ask</th><th scope="col">What to record</th></tr></thead><tbody>
+      <tr><th scope="row">Match the address</th><td>Does the record show the destination IP, or only an account-wide event?</td><td>Plan, region and the address shown in the sample.</td></tr>
+      <tr><th scope="row">Match the time</th><td>Does it give detection and mitigation end times? Which time zone is used?</td><td>Fields you can align with your service logs in UTC.</td></tr>
+      <tr><th scope="row">Retrieve it on time</th><td>Can a customer open it directly? If it requires a ticket, which support tier can request it and how long does the evidence stay available?</td><td>Access route, eligible tier and retention window.</td></tr>
+      <tr><th scope="row">Document omissions</th><td>Which mitigations or traffic data are omitted? What can support confirm for an interval that has no visible event?</td><td>Known exclusions and any fields still unconfirmed.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Example buying decision.</strong> A small managed-hosting agency needs enough evidence for a next-business-day customer update. It asks for a redacted record from an eligible product and copies the destination and time fields into its reporting template. A self-service log fits if the on-call operator can retrieve it in that window. A ticket-based record also fits if the provider confirms access and turnaround for the chosen tier. An answer limited to “we have DDoS protection” leaves the agency's reporting requirement unresolved.</p>
+    <p>Keep the provider's answer with the plan and region you compared. If you later need to reconstruct an incident, place the provider's event window beside your own service availability timestamps. These answer two different questions: what the network detected and when users could reach your service.</p>
+  </section>
+  <section>
+    <h2>Questions about mitigation records</h2>
+    <details><summary>What if support cannot share a sample?</summary><p>Ask for the field names, access method, retention and exclusions in writing. Mark any unanswered field as unconfirmed.</p></details>
+    <details><summary>What does an empty dashboard tell me?</summary><p>It tells you no event is visible for the selected scope and time. Check scope and retention before drawing a conclusion, and ask whether other interventions can be confirmed by support.</p></details>
+    <p>Start with the <a href="/ddos-protected-vps/">DDoS-protected VPS comparison</a> to find published plans. Use the <a href="/vps-hosting-with-ddos-protection/">endpoint coverage checklist</a> to confirm protection scope. If a service is already down, use the <a href="/vps-server-ddos-protection/">outage triage guide</a>.</p>
+  </section>
+</article>

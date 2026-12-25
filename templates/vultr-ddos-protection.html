@@ -1,0 +1,31 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">Vultr DDoS protection: plan before you turn it off</h1>
+    <p class="guide-answer">Keep Vultr DDoS protection enabled on a live Cloud Compute instance unless you have a confirmed way to restore it. Vultr's setup guide says to contact support to re-enable protection after disabling it. If your maintenance plan assumes you can turn it back on yourself, confirm the recovery steps with Vultr before making the change.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official documentation reviewed <time datetime="2026-12-25">December 25, 2026</time>.</p>
+  </header>
+  <section>
+    <h2>First activation and reactivation are different</h2>
+    <p><a href="https://docs.vultr.com/products/compute/instances/cloud-compute/features/ddos-protection">Vultr's Cloud Compute setup guide</a> describes enabling protection on an instance and checking that the DDoS tab shows the option to disable it. The guide says initial activation can take up to five minutes. It separately directs customers to support after they disable protection and gives no turnaround time for that request.</p>
+    <p>The <a href="https://docs.vultr.com/reference/terraform/resources/instance">Vultr Terraform resource reference</a> lists the optional <code>ddos_protection</code> setting. Treat a planned change from enabled to disabled as an operational decision. Reverting that setting in Git restores the desired configuration. You still need provider confirmation or the documented instance status check to verify that protection is active again.</p>
+  </section>
+  <section>
+    <h2>Write a rollback plan before the maintenance window</h2>
+    <p>Record the instance ID, current protection status and the time you checked it. Then write down what the proposed change is meant to accomplish. If you're troubleshooting an application setting, check whether you can complete the investigation with protection left enabled.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Vultr protection rollback checklist" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Situation</th><th scope="col">What to do</th></tr></thead><tbody>
+      <tr><th scope="row">Change is still pending</th><td>Pause any change that disables protection on a live instance until support confirms the recovery steps for that instance and the team can accommodate the expected interruption in protection.</td></tr>
+      <tr><th scope="row">Protection was already disabled</th><td>Open a Vultr support ticket with the instance ID, region and disable time in UTC. Ask how reactivation will be confirmed and keep the ticket with the change record.</td></tr>
+      <tr><th scope="row">Support reports restoration</th><td>Recheck the DDoS tab for the documented active state. Record who verified it and when, then check your normal service health separately before closing the change.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Example maintenance decision.</strong> A small team reviewing a shared Terraform module sees that the planned change would disable DDoS protection for its public API server. The application change can proceed independently, so the team keeps the current protection setting and removes the protection change from the release. If it needs to revisit the setting later, it will first ask Vultr how to get the same instance protected again.</p>
+    <p><strong>Support ticket wording.</strong> “We are reviewing a change that would disable DDoS protection on instance [ID] in [region]. If we need protection restored on that same instance, what steps should we follow, what timing can you confirm, and where can we verify the active status?”</p>
+  </section>
+  <section>
+    <h2>Questions about restoring Vultr DDoS protection</h2>
+    <details><summary>Can I use five minutes as my rollback allowance?</summary><p>Use the time Vultr confirms for your request. The setup guide's five-minute note applies to the activation steps it documents, and the guide gives no separate time for support-assisted reactivation.</p></details>
+    <details><summary>Does an HTTP health check confirm protection has returned?</summary><p>A health check tells you the application responded to that request. Record it alongside the provider-side protection status, with a separate timestamp for each check.</p></details>
+    <p>Comparing providers? See the <a href="/ddos-protected-vps/">DDoS-protected VPS comparison</a>. If the same maintenance also replaces the server, use the <a href="/ddos-vps-servers/">destination VPS verification checklist</a> for the replacement instance.</p>
+  </section>
+</article>

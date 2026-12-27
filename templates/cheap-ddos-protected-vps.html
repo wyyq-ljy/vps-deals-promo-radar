@@ -1,0 +1,31 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">Cheap DDoS protected VPS: what keeps billing after a trial?</h1>
+    <p class="guide-answer">Before renting a cheap DDoS-protected VPS for a short trial, check which charges end when you destroy the instance and which resources need a separate cleanup decision. Vultr, for example, continues billing for a stopped instance, and it bills separately for stored snapshots and Reserved IPs. Set an end date for each resource you intend to keep.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official documentation reviewed <time datetime="2026-12-27">December 27, 2026</time>.</p>
+  </header>
+  <section>
+    <h2>Look up how each charge ends before you deploy</h2>
+    <p>Vultr describes DDoS protection as a <a href="https://docs.vultr.com/support/platform/billing/how-much-does-ddos-protection-cost">per-instance add-on</a>. Its <a href="https://docs.vultr.com/support/platform/billing/are-stopped-instances-still-billed-on-vultr">billing FAQ for stopped instances</a> says the server keeps billing until it is destroyed. <a href="https://docs.vultr.com/support/platform/billing/does-vultr-charge-for-stored-snapshots">Stored snapshots</a> and <a href="https://docs.vultr.com/product-overviews/reserved-ips">Reserved IPs</a> have their own charges. For another provider, verify the rules for the exact plan, checkout term and any separately contracted protection.</p>
+    <p>If you plan to rebuild from a Vultr snapshot later, its <a href="https://docs.vultr.com/support/products/storage/snapshots/do-vultr-snapshots-retain-the-ip-address-of-the-instance-they-were-created-from">snapshot FAQ</a> says the disk image does not retain the original public IP. Decide separately whether you need the data and whether you need to keep the same address.</p>
+  </section>
+  <section>
+    <h2>Make a closeout record for your trial</h2>
+    <p>Write the intended last day next to the instance ID at deployment. If you expect to keep a backup or IP after that day, record its own review date. Use this checklist against the provider dashboard after the trial ends.</p>
+    <div class="guide-table-wrap" role="region" aria-label="VPS trial closeout checklist" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Resource</th><th scope="col">What to record</th></tr></thead><tbody>
+      <tr><th scope="row">VPS instance</th><td>Confirm the workload has moved or ended and verify any backup you need. Record the provider's termination confirmation and time.</td></tr>
+      <tr><th scope="row">DDoS protection</th><td>Record whether it is included, attached to this instance or billed under a separate service. Confirm the end date for any separately billed protection.</td></tr>
+      <tr><th scope="row">Snapshot and reserved address</th><td>Keep each resource only as long as it serves a purpose. Write down the restore or address requirement, review date and owner.</td></tr>
+      <tr><th scope="row">First bill after closeout</th><td>Match any remaining line to its resource and usage period. An earlier charge posted later and a resource still accruing charges require different follow-up.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Example.</strong> You run a protected staging server for a weekend. After the trial, you need one rollback image until the next release and nobody relies on the test IP. Record the image as an intentional ongoing cost and check that the server and any unused reservation are gone from inventory. If a line still looks active, ask support for its resource ID and last billable timestamp.</p>
+  </section>
+  <section>
+    <h2>Questions before ending a VPS trial</h2>
+    <details><summary>Can I stop a Vultr instance on Sunday and leave it until next weekend?</summary><p>Yes, if you budget for it to keep billing. Vultr's stopped-instance FAQ says billing continues while the instance remains allocated.</p></details>
+    <details><summary>What if the provider asks me to pay for a full term up front?</summary><p>Ask what cancellation changes about the remaining term and any refund eligibility before paying. Put the contractual end date beside the planned last day of use so you can compare the commitment with an hourly option.</p></details>
+    <p>Still choosing a plan? Start with the <a href="/ddos-protected-vps/">DDoS-protected VPS comparison</a>. If you are moving a live service, first run the <a href="/ddos-vps-servers/">destination verification checklist</a>.</p>
+  </section>
+</article>

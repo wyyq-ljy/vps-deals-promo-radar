@@ -356,7 +356,14 @@ def build():
         'Vultr directs Cloud Compute users to support after disabling DDoS protection. Plan recovery before changing the setting on a live instance.',
         vultr_guide, vultr_route, '/'+guide_css_asset))
 
-    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route,vultr_route]+item_list+pricing_routes+deal_routes
+    trial_route = 'cheap-ddos-protected-vps/'
+    trial_guide = (ROOT/'templates'/'cheap-ddos-protected-vps.html').read_text('utf-8')
+    save(trial_route+'index.html', page(
+        'Cheap DDoS Protected VPS: Check Trial Exit Costs | Made by Yong',
+        'Check when a short DDoS-protected VPS trial stops billing, what can stay on the invoice, and which resources to review at closeout.',
+        trial_guide, trial_route, '/'+guide_css_asset))
+
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route,vultr_route,trial_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

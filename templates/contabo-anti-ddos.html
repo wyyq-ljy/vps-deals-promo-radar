@@ -1,0 +1,31 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">Contabo anti DDoS: check the firewall before blaming mitigation</h1>
+    <p class="guide-answer">Contabo includes automatic network DDoS protection on its VPS plans. The optional Contabo Firewall is a separate control. Once attached, it drops inbound traffic unless a rule allows it. If a service stops responding right after you attach or edit that firewall, check its allow rules and your server firewall before treating the outage as a DDoS event.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official documentation reviewed <time datetime="2026-12-28">December 28, 2026</time>.</p>
+  </header>
+  <section>
+    <h2>Know which protection you changed</h2>
+    <p><a href="https://contabo.com/en-us/ddos-protection/">Contabo's DDoS protection</a> automatically filters attack traffic upstream. Its <a href="https://docs.contabo.com/docs/network-services/firewall/">cloud firewall documentation</a> describes a separate inbound allowlist. You choose the source, protocol and port, and attaching a firewall applies its rules immediately. If you also use a <a href="https://help.contabo.com/en/support/solutions/articles/103000406861-managing-port-access-and-os-level-firewall-on-your-server">firewall inside the server</a>, traffic you intend to allow has to pass both sets of rules.</p>
+    <p>Contabo's <a href="https://contabo.com/blog/web-hosting-security/">hosting security guide</a> describes its automatic mitigation as network-level protection. An HTTPS service can still need its own controls for floods of requests that look like legitimate web traffic.</p>
+  </section>
+  <section>
+    <h2>Keep a before-and-after record for an inbound rule change</h2>
+    <p>Before touching a production firewall, save the prior rules, confirm that you have another way into the server, and test one ordinary connection to each service you expect to keep. If you publish both an A and an AAAA record, check IPv4 and IPv6 separately from a client with working access to each. Keep the same client and service for the after-change checks so the comparison is meaningful.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Contabo inbound firewall change checklist" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">What changed?</th><th scope="col">What to check</th></tr></thead><tbody>
+      <tr><th scope="row">One service stopped</th><td>Match the service's actual port and protocol to the attached cloud rule. Check that the service is listening and that the operating-system firewall permits it.</td></tr>
+      <tr><th scope="row">One client stopped</th><td>Compare the source the server expects with the source in the allow rule. A changed office egress address or a different address family may explain why another client still works.</td></tr>
+      <tr><th scope="row">Direct checks work but the site fails</th><td>Check the public hostname and any existing reverse proxy. An origin that accepts only proxy traffic needs a rule for the proxy's source, even when the visitor can contact the proxy itself.</td></tr>
+      <tr><th scope="row">The prior rules do not restore access</th><td>Record the instance, destination address, protocol, UTC time and observed error. Check the provider's incident notices and share the record with support if needed.</td></tr>
+    </tbody></table></div>
+    <p class="guide-question"><strong>Example.</strong> A small site still loads after a policy change, but the maintainer can no longer connect over SSH. Keep the working HTTPS rule. Check whether the SSH rule permits the maintainer's current source and retest one login from the normal workstation. Record whether the known-good rule restored access before expanding any allowlist.</p>
+  </section>
+  <section>
+    <h2>Questions about Contabo anti DDoS</h2>
+    <details><summary>Do I need to attach a firewall to turn on DDoS protection?</summary><p>No. Contabo documents automatic network mitigation. Attach a firewall when you want to control which inbound traffic can reach the instance.</p></details>
+    <details><summary>Does a successful connection check prove DDoS protection works?</summary><p>It confirms that the tested connection passed your current rules. It does not measure mitigation capacity or show what happens during an attack.</p></details>
+    <p>For upstream service interruptions, see the <a href="/ddos-vps-hosting/">VPS null-route policy checklist</a>. For provider options, see the <a href="/ddos-protected-vps/">DDoS-protected VPS comparison</a>.</p>
+  </section>
+</article>

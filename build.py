@@ -363,7 +363,14 @@ def build():
         'Check when a short DDoS-protected VPS trial stops billing, what can stay on the invoice, and which resources to review at closeout.',
         trial_guide, trial_route, '/'+guide_css_asset))
 
-    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route,vultr_route,trial_route]+item_list+pricing_routes+deal_routes
+    contabo_route = 'contabo-anti-ddos/'
+    contabo_guide = (ROOT/'templates'/'contabo-anti-ddos.html').read_text('utf-8')
+    save(contabo_route+'index.html', page(
+        'Contabo Anti DDoS: Check Your Firewall Rules | Made by Yong',
+        'Contabo includes automatic DDoS protection on VPS plans. Check cloud and server firewall rules when a service loses access after a change.',
+        contabo_guide, contabo_route, '/'+guide_css_asset))
+
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route,vultr_route,trial_route,contabo_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

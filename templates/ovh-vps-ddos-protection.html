@@ -1,0 +1,31 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">OVH VPS DDoS protection: review the rules that activate during an attack</h1>
+    <p class="guide-answer">OVHcloud includes DDoS protection on its regular data-center VPS plans. If you have saved Edge Network Firewall rules for a public IPv4 address, review them even when the firewall shows Disabled. OVHcloud can enable the firewall during a detected attack and apply those saved rules. An old rule can block a legitimate connection that works on a normal day.</p>
+    <p class="guide-meta">Official documentation reviewed <time datetime="2026-12-29">December 29, 2026</time>.</p>
+  </header>
+  <section>
+    <h2>Why the Disabled label can be misleading</h2>
+    <p>The <a href="https://docs.us.ovhcloud.com/en/bare-metal-cloud/dedicated-servers/firewall-network">Edge Network Firewall documentation</a> says the firewall activates automatically when a DDoS attack is detected and cannot be disabled during that event. This firewall handles traffic arriving from outside OVHcloud and is configured separately on each eligible IPv4 address. The VPS operating system still controls which ports are open on the server.</p>
+    <p>If your VPS is in a Local Zone, check the <a href="https://docs.us.ovhcloud.com/en/bare-metal-cloud/vps/faq">VPS FAQ</a> for the protection available in your location. OVHcloud distinguishes Local Zones from its regular data centers.</p>
+  </section>
+  <section>
+    <h2>Review saved rules when a public service changes</h2>
+    <p>Start with the public IPv4 your customers connect to. Write down each connection that needs to keep working: the service name, expected source if restricted, protocol and destination port. Then review the saved rules for that address in their evaluation order. Give each connection a clear outcome: allowed, blocked or needs verification.</p>
+    <div class="guide-table-wrap" role="region" aria-label="OVHcloud saved firewall rule checklist" tabindex="0">
+      <table class="guide-table"><thead><tr><th scope="col">What changed?</th><th scope="col">What to review</th></tr></thead><tbody>
+        <tr><th scope="row">A service moved to a new port</th><td>Check which rule would match the new port first. An earlier broad deny can prevent a later allow rule from taking effect.</td></tr>
+        <tr><th scope="row">A partner changed its outbound address</th><td>Confirm the new public source with the partner. Review any existing source restriction against the address that will reach the VPS.</td></tr>
+        <tr><th scope="row">A second public IPv4 was added</th><td>Review the saved rules for the new address separately. Record a result for each address that still receives production traffic.</td></tr>
+      </tbody></table>
+    </div>
+    <p class="guide-question"><strong>Example.</strong> A team moves a partner webhook to a new HTTPS port but keeps an older edge ruleset with a final deny. The new endpoint works while the rules are inactive. Reviewing the saved rules reveals that the partner's usual connection would reach the deny rule during automatic activation. Fix the specific rule under your normal change procedure, then verify with one routine request from the partner's approved external network during a planned check.</p>
+  </section>
+  <section>
+    <h2>Questions about OVH VPS DDoS protection</h2>
+    <details><summary>Can I check the path from another OVHcloud server?</summary><p>For this check, use a client outside OVHcloud. The provider documents the Edge Network Firewall as applying to traffic from outside its network. A regular request checks reachability on that path and does not measure mitigation capacity.</p></details>
+    <details><summary>What should I save if the service fails during automatic activation?</summary><p>Record the destination IPv4, port, protocol, UTC window and client error. Compare the time with the event for that IP in the <a href="https://docs.us.ovhcloud.com/en/bare-metal-cloud/dedicated-servers/network-security-dashboard">Anti-DDoS dashboard</a>, then check which saved rule matches the affected connection.</p></details>
+    <p>For a wider provider shortlist, see the <a href="/ddos-protected-vps/">DDoS-protected VPS comparison</a>.</p>
+  </section>
+</article>

@@ -370,7 +370,14 @@ def build():
         'Contabo includes automatic DDoS protection on VPS plans. Check cloud and server firewall rules when a service loses access after a change.',
         contabo_guide, contabo_route, '/'+guide_css_asset))
 
-    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route,vultr_route,trial_route,contabo_route]+item_list+pricing_routes+deal_routes
+    ovh_route = 'ovh-vps-ddos-protection/'
+    ovh_guide = (ROOT/'templates'/'ovh-vps-ddos-protection.html').read_text('utf-8')
+    save(ovh_route+'index.html', page(
+        'OVH VPS DDoS Protection: Review Saved Rules | Made by Yong',
+        'OVHcloud can activate saved Edge Network Firewall rules during mitigation. Check which legitimate connections those rules allow before an incident.',
+        ovh_guide, ovh_route, '/'+guide_css_asset))
+
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,reporting_route,vultr_route,trial_route,contabo_route,ovh_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

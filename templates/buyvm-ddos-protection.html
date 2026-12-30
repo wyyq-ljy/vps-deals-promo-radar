@@ -1,0 +1,40 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">BuyVM DDoS protection: check the protected IP before moving traffic</h1>
+    <p class="guide-answer"><strong>BuyVM’s DDoS protection follows the protected IP, not simply the VPS.</strong> Before you point users at a service, confirm which public address is marked DDoS Protected, whether the service is bound to that address, and whether the filter you need is available on that path. A VPS can have one protected address and another address that is not protected.</p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">BuyVM and Frantech documentation reviewed <time datetime="2026-12-30">December 30, 2026</time>. No attack simulation or load test.</p>
+  </header>
+  <section>
+    <h2>What BuyVM is actually selling</h2>
+    <p>BuyVM describes this as a DDoS-protected IP address that you bind to a VPS. Its <a href="https://buyvm.net/ddos-protection/">official DDoS protection page</a> says the add-on is charged per protected IP and is available in the locations it operates. The <a href="https://wiki.buyvm.net/doku.php/ddos">Frantech/BuyVM documentation</a> also says the firewall works on a Path.net-protected IP. That wording matters: protection follows the address, while your VPS may have more than one address or service path.</p>
+    <p>BuyVM’s public material describes pooled filtering and lists the supported attack categories. Treat those statements as the provider’s published service scope, not as a promise that every application will behave identically during an incident. The same documentation separates ordinary firewall rules from application filters and notes that some filters may require a support ticket.</p>
+  </section>
+  <section>
+    <h2>Make the address-to-service match explicit</h2>
+    <p>Do this check before changing DNS, game-server settings or a reverse proxy. Write down the address the client actually uses, then match it to the service and the protection state shown in the Stallion control panel. Keep the result as an operational record rather than relying on the plan name.</p>
+    <div class="guide-table-wrap" role="region" aria-label="BuyVM protected IP verification checklist" tabindex="0">
+      <table class="guide-table"><thead><tr><th scope="col">Record</th><th scope="col">What to verify</th></tr></thead><tbody>
+        <tr><th scope="row">Public endpoint</th><td>Hostname or IP, address family, protocol and destination port used by the real client. If DNS has both A and AAAA records, record both paths separately.</td></tr>
+        <tr><th scope="row">Protection state</th><td>In Stallion, open the VPS networking view and confirm that the address is identified as DDoS Protected. Do not infer protection from another address on the same VPS.</td></tr>
+        <tr><th scope="row">Firewall scope</th><td>Review rules for that protected IP. BuyVM documents source, protocol and destination-port matching, with more specific rules taking precedence over less specific rules.</td></tr>
+        <tr><th scope="row">Application filter</th><td>Check whether the application profile you need is listed and whether support must enable it. A documented filter is not proof that it is already active on your address.</td></tr>
+      </tbody></table>
+    </div>
+    <p class="guide-question"><strong>Example.</strong> A Minecraft Bedrock server has a protected IPv4, but the DNS record still points some players to an unprotected address. The correct fix is to reconcile the client endpoint, DNS records and the protected-IP record first. It is not to claim that the whole VPS is protected because one address is.</p>
+  </section>
+  <section>
+    <h2>Order and activation are separate checks</h2>
+    <p>BuyVM’s documentation says protected IPs can be selected during checkout or on a product upgrade page. It also says an address ordered with the VPS is automatically bound at order time, while an address added later can take from a few minutes to a few hours depending on the time of day. Record the actual provisioning time and the address shown in the control panel before directing users to it.</p>
+    <p>If the address is missing or the expected filter is unavailable, keep the service on its known-good path and contact support with the VPS, protected IP, application, protocol, port and UTC time. Do not create attack traffic to “test” the protection, and do not publish control-panel screenshots that expose credentials or customer data.</p>
+    <p>For the monthly total, add the protected-IP charge to the underlying VPS and any other required resource. A per-IP protection price is not the price of a complete VPS, and the protection page’s published capacity is not a performance benchmark for your application.</p>
+  </section>
+  <section>
+    <h2>Questions about BuyVM DDoS protection</h2>
+    <details><summary>Does every IP on a BuyVM VPS become protected?</summary><p>No. The provider documentation describes protection and firewall settings for a protected IP. Confirm each address that receives production traffic.</p></details>
+    <details><summary>Can I use the protected IP for a game server?</summary><p>Check the application filter and the protocol/port on that address. BuyVM documents RakNet for Rust, Minecraft Bedrock and Geyser, but also notes that some filters may require a ticket.</p></details>
+    <details><summary>Does a successful connection prove mitigation capacity?</summary><p>No. It proves only that the tested connection reached the service at that moment. It does not measure filtering capacity or behavior during an attack.</p></details>
+    <p>For the wider comparison, see the <a href="/ddos-protected-vps/">DDoS-protected VPS plans and source notes</a>. For the question of what a plan really covers, use the <a href="/vps-hosting-with-ddos-protection/">endpoint checklist</a>.</p>
+  </section>
+</article>

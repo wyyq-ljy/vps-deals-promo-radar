@@ -151,3 +151,25 @@ class TestVPSHostingGuide(unittest.TestCase):
         self.assertIn(f'href="{route}"', (build.OUT / 'ddos-protected-vps/' / 'index.html').read_text('utf-8'))
         locs = [node.text for node in ElementTree.parse(build.OUT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
         self.assertEqual(locs.count(canonical), 1)
+
+
+    def test_buyvm_guide_has_distinct_canonical_and_sources(self):
+        build.build()
+        route = '/buyvm-ddos-protection/'
+        canonical = 'https://vps.madebyyong.com' + route
+        markup = (build.OUT / route.strip('/') / 'index.html').read_text('utf-8')
+        parser = GuideHTML()
+        parser.feed(markup)
+        self.assertEqual(parser.h1, 1)
+        self.assertEqual(parser.canonicals, [canonical])
+        self.assertTrue(parser.title and parser.description)
+        self.assertEqual(parser.images_missing_alts, [])
+        for link in ('/ddos-protected-vps/', '/vps-hosting-with-ddos-protection/',
+                     'https://buyvm.net/ddos-protection/',
+                     'https://wiki.buyvm.net/doku.php/ddos'):
+            self.assertIn(link, parser.links)
+        self.assertNotIn('aff.php', markup)
+        self.assertLess(markup.index('class="guide-answer"'), markup.index('class="affiliate-disclosure"'))
+        self.assertIn(f'href="{route}"', (build.OUT / 'ddos-protected-vps/' / 'index.html').read_text('utf-8'))
+        locs = [node.text for node in ElementTree.parse(build.OUT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+        self.assertEqual(locs.count(canonical), 1)

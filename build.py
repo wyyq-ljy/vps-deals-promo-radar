@@ -377,6 +377,13 @@ def build():
         'OVHcloud can activate saved Edge Network Firewall rules during mitigation. Check which legitimate connections those rules allow before an incident.',
         ovh_guide, ovh_route, '/'+guide_css_asset))
 
+    anti_route = 'vultr-anti-ddos/'
+    anti_guide = (ROOT/'templates'/'vultr-anti-ddos.html').read_text('utf-8')
+    save(anti_route+'index.html', page(
+        'Vultr Anti DDoS: Check the DNS Prerequisite and Reactivation Path | Made by Yong',
+        'Vultr Anti DDoS is an optional per-instance feature. Check the DNS prerequisite, Layer 3/4 scope and reactivation path before relying on it.',
+        anti_guide, anti_route, '/'+guide_css_asset))
+
     buyvm_route = 'buyvm-ddos-protection/'
     buyvm_guide = (ROOT/'templates'/'buyvm-ddos-protection.html').read_text('utf-8')
     save(buyvm_route+'index.html', page(
@@ -384,7 +391,7 @@ def build():
         'BuyVM DDoS protection is attached to a protected IP, not automatically to every address on a VPS. Check the IP, firewall rules and application filter before moving traffic.',
         buyvm_guide, buyvm_route, '/'+guide_css_asset))
 
-    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,buyvm_route,reporting_route,vultr_route,trial_route,contabo_route,ovh_route]+item_list+pricing_routes+deal_routes
+    routes=['','compare/',ddos_route,guide_route,triage_route,origin_route,policy_route,migration_route,anti_route,buyvm_route,reporting_route,vultr_route,trial_route,contabo_route,ovh_route]+item_list+pricing_routes+deal_routes
     # Source checks do not imply substantial page changes: lastmod tracks
     # initial detection or a changed price/term, not a rebuild/cron timestamp.
     changes = dict(pricing_changes)

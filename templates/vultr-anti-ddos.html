@@ -1,0 +1,50 @@
+<article class="hosting-guide" aria-labelledby="guide-title">
+  <header class="guide-intro">
+    <p class="guide-kicker">Independent hosting field guide</p>
+    <h1 id="guide-title">Vultr Anti DDoS: check the DNS prerequisite and reactivation path</h1>
+    <p class="guide-answer"><strong>Vultr Anti DDoS can help protect a Cloud Compute instance, but it is not a universal switch: it adds 10 Gbps of mitigation per instance, covers Layer 3 and Layer 4 attacks, requires Vultr's recursive DNS resolver, and may require Support to enable it again after you disable it.</strong></p>
+    <!-- affiliate disclosure -->
+    <p class="guide-meta">Official Vultr documentation reviewed <time datetime="2026-12-31">December 31, 2026</time>. This page records documented behavior; it is not an attack test or a performance claim.</p>
+  </header>
+
+  <section>
+    <h2>What Vultr Anti DDoS actually covers</h2>
+    <p>Vultr describes DDoS Protection as an optional feature for Cloud Compute and High Frequency Compute instances. Its documentation says mitigation is automatic, available in all Vultr locations, and adds 10 Gbps of mitigation capacity per instance. The documented protection is for Layer 3 and Layer 4 attacks, not a promise that application-layer abuse, a misconfigured service, or every public IP on your account is covered.</p>
+    <p>The control is attached to an instance. Before you count a server as protected, write down the instance ID, every attached IPv4 address, the public ports you actually expose, and which service needs to survive an attack. A protected web page does not prove that a separate mail, game, VPN or API listener has the same coverage.</p>
+    <p>Read the primary references: <a href="https://docs.vultr.com/ddos-protection" rel="noopener noreferrer">Vultr's DDoS Protection overview</a> and <a href="https://docs.vultr.com/support/platform/billing/how-much-does-ddos-protection-cost" rel="noopener noreferrer">Vultr's current billing note</a>.</p>
+  </section>
+
+  <section>
+    <h2>The prerequisite most quick guides omit: recursive DNS</h2>
+    <p>Vultr says the server must use Vultr's recursive DNS resolver for the protection to work. Its documentation identifies <code>108.61.10.10</code> and notes that instances normally receive Vultr's resolver through DHCP. If you replaced the resolver in your operating-system or network configuration, enabling the console option alone is not enough evidence that the feature is ready.</p>
+    <div class="guide-table-wrap" role="region" aria-label="Vultr anti-DDoS acceptance checklist" tabindex="0"><table class="guide-table"><thead><tr><th scope="col">Check</th><th scope="col">Evidence to record</th><th scope="col">If it differs</th></tr></thead><tbody>
+      <tr><th scope="row">Instance scope</th><td>The target Cloud Compute or High Frequency Compute instance is named, and the feature is shown as enabled for that instance.</td><td>Do not infer protection from a different instance or from an account-level setting.</td></tr>
+      <tr><th scope="row">Resolver</th><td>The guest's active recursive DNS configuration is the Vultr resolver documented for the feature, or the provider has confirmed the supported configuration.</td><td>Restore the intended resolver through an approved maintenance path and re-check name resolution before relying on mitigation.</td></tr>
+      <tr><th scope="row">Address and service map</th><td>Attached IPv4 addresses, public ports and the service owner are recorded separately.</td><td>Mark unlisted addresses and protocols as unverified; do not expand the claim to the whole VM.</td></tr>
+      <tr><th scope="row">Recovery path</th><td>Console access, an approved SSH path or a recovery console still works after the setting change.</td><td>Keep the previous working configuration and recovery route until the change is accepted.</td></tr>
+    </tbody></table></div>
+    <p>This is a configuration acceptance record, not a simulated attack. Do not generate attack traffic against infrastructure you do not own or administer.</p>
+  </section>
+
+  <section>
+    <h2>How to enable it without losing the rollback path</h2>
+    <ol>
+      <li>Open the target instance in the Vultr Console and identify the instance and its attached IPv4 addresses.</li>
+      <li>Before changing the setting, verify an approved management route and save the current resolver and firewall configuration.</li>
+      <li>Open the instance's <strong>DDoS</strong> tab and choose <strong>Enable DDoS Protection</strong>. Vultr's current product guide says activation can take up to five minutes.</li>
+      <li>After the tab shows the disable control, re-check the resolver, the intended service through its normal hostname, and the management route. Record separate timestamps for each observation.</li>
+      <li>Keep the instance and service map beside the deployment record. If the workload uses IPv6 or another public address, verify that address separately rather than assuming the documented IPv4 scope applies.</li>
+    </ol>
+    <p>Vultr's product guide also says that after DDoS Protection is disabled, enabling it again may require contacting Vultr Support. That makes the toggle a change with an operational cost: do not disable it casually on a production instance just to experiment with the console.</p>
+    <p>For the exact console sequence, see <a href="https://docs.vultr.com/products/compute/instances/cloud-compute/features/ddos-protection" rel="noopener noreferrer">Vultr's enablement guide</a>. The guide is the source for the five-minute activation note and the reactivation warning.</p>
+  </section>
+
+  <section>
+    <h2>What this feature does not prove</h2>
+    <details><summary>Does 10 Gbps mean my application can absorb any 10 Gbps attack?</summary><p>No. It is the documented mitigation capacity per instance, not a measured application throughput result. It also does not describe Layer 7 behavior, your guest firewall capacity, or the health of every service on the machine.</p></details>
+    <details><summary>Does the DDoS tab protect every Vultr resource?</summary><p>No. Vultr documents the feature as an instance-level option for Cloud Compute and High Frequency Compute. Check the actual instance and its attached addresses.</p></details>
+    <details><summary>Can I disable and immediately re-enable it?</summary><p>Do not assume that. Vultr's current guide says re-enabling after disablement may require Support. Confirm the recovery path before changing a live instance.</p></details>
+    <details><summary>Is this a replacement for application security?</summary><p>No. It is network mitigation for documented Layer 3 and Layer 4 attacks. Still secure the application, operating system, credentials and exposed services separately.</p></details>
+    <p>Need a broader comparison? See the <a href="/ddos-protected-vps/">DDoS-protected VPS comparison</a>. If you are deciding whether a plan covers the actual endpoint, read <a href="/vps-hosting-with-ddos-protection/">what VPS DDoS protection covers</a>; if an outage is already happening, use the <a href="/vps-server-ddos-protection/">incident triage checklist</a>.</p>
+  </section>
+</article>
